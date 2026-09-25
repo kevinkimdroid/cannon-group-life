@@ -1,0 +1,130 @@
+export type claim = {
+    claimCode: string,
+    claimPolicyCode: string,
+    claimPolicy: string,
+    claimPolicyMemberCode: string,
+    claimPolicyMember: string,
+    claimType: string,
+    claimNumber: string,
+    claimLossDate: string,
+    claimReportDate: string,
+    claimGrossAmt: string,
+    claimDeductionAmt: string,
+    claimNetAmt: string,
+    claimStatus: string,
+    claimAuthorised: string,
+    claimAuthorisedDate: string
+};
+
+export type claimDetails = 	{
+    claimCode: string,
+    claimType: string,
+    claimLossDate: string,
+    claimReportDate: string,
+    claimStatus: string,
+    claimNumber: string,
+    policyCode: string,
+    policyEndCode: string,
+    policyClient: {
+      clientCode: string,
+      entityTitle: string,
+      entitySurname: string,
+      entityOtherNames: string,
+      entityGender: string,
+      entityEmail: string,
+      entityDateOfBirth: string,
+      entityPrimaryTelephone: string,
+      entitySecondaryTelephone: string,
+      entityPhysicalAddress: string,
+      entityPostalAddress: string,
+      entityIDNumber: string,
+      entityPIN: string
+    },
+    policyProductCode: string,
+    policyProductName: string,
+    policySchemeName: string,
+    policyEffectiveDate: string,
+    policyNumber: string,
+    policyMaturityDate: string,
+    policyTerm: string,
+    policyStatus: string,
+    policyDateSigned: string,
+    policyPaymentMethod: string,
+    policyPaymentFrequency: string,
+    policyAgentCode: string,
+    policyAgentName: string,
+    policyMember: {
+      pmemCode: string,
+      pmemClient: {
+        clientCode: string,
+        entityTitle: string,
+        entitySurname: string,
+        entityOtherNames: string,
+        entityGender: string,
+        entityEmail: string,
+        entityDateOfBirth: string,
+        entityPrimaryTelephone: string,
+        entitySecondaryTelephone: string,
+        entityPhysicalAddress: string,
+        entityPostalAddress: string,
+        entityIDNumber: string,
+        entityPIN: string
+      },
+      polMemEffectiveDate: string,
+      polMemDateInactivated: string,
+      polMemPaymentFrequency: string,
+      polMemRetireAge: string,
+      polMemMonthlySalary: string,
+      polMemEmplyeContriType: string,
+      polMemEmplyeContri: string,
+      polMemEmplyrContriType: string,
+      polMemEmplyrContri: string
+    },
+    claimBalances: {
+      clmMemBalDate: string,
+      clmMemYear: string,
+      clmMemBalEmplyrAmt: string,
+      clmMemBalEmplyeAmt: string,
+      clmMemBalEmplyrRegAmt: string,
+      clmMemBalEmplyeRegAmt: string,
+      clmMemBalEmplyrRegIntAmt: string,
+      clmMemBalEmplyeRegIntAmt: string,
+      clmMemBalEmplyrUnRegAmt: string,
+      clmMemBalEmplyeUnRegAmt: string,
+      clmMemBalEmplyrUnRegIntAmt: string,
+      clmMemBalEmplyeUnRegIntAmt: string,
+      clmMemBalTotalAmt: string,
+      clmMemBalEmplyrRegPayableAmt: string,
+      clmMemBalEmplyeRegPayableAmt: string,
+      clmMemBalEmplyrUnRegPayableAmt: string,
+      clmMemBalEmplyeUnRegPayableAmt: string,
+      clmMemBalEmplyrRegPayableIntAmt: string,
+      clmMemBalEmplyeRegPayableIntAmt: string,
+      clmMemBalEmplyrUnRegPayableIntAmt: string,
+      clmMemBalEmplyeUnRegPayableIntAmt: string
+    }
+};
+
+export type claimType = {
+    claimTypeCode: string,
+    claimTypeName: string,
+    claimTypeDescription: string,
+    claimTypeStatus: string
+};
+
+export type claimPayable = {
+    claimPayCode: string,
+    claimCode: string,
+    claimNumber: string,
+    claimTypePayCode: string,
+    claimTypeName: string,
+    formulaItemCode: string,
+    formulaItemName: string,
+    claimPayPercent: string,
+    claimPayTotalAmt: string,
+    claimPayPayableAmt: string,
+    claimPayTo: {
+        payeeTypeCode: string,
+        payeeTypeName: string
+    }
+}

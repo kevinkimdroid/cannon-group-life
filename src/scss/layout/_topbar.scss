@@ -1,0 +1,47 @@
+.v-app-bar {
+    background: #ffffff !important;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.08) !important;
+    border-bottom: 1px solid #e6edf7;
+
+    .v-toolbar__content {
+        padding: 0 16px;
+        > .v-btn:first-child {
+            margin-inline-start: 0;
+        }
+        .v-btn {
+            color: rgb(var(--v-theme-textPrimary)) !important;
+            border-radius: 8px;
+        }
+    }
+}
+
+.v-app-bar .v-toolbar__content .v-btn[icon=""],
+.v-app-bar .v-toolbar__content .v-btn.v-btn--icon {
+    transition: all 0.15s ease;
+}
+
+.v-app-bar .v-toolbar__content .v-btn[icon=""]:hover,
+.v-app-bar .v-toolbar__content .v-btn.v-btn--icon:hover {
+    background: #eef5ff;
+}
+
+.custom-text-primary {
+    &.v-list-item:hover > .v-list-item__overlay {
+        display: none;
+    }
+    .custom-title {
+        color: rgb(var(--v-theme-textPrimary)) !important;
+    }
+    &:hover {
+        .custom-title {
+            color: rgb(var(--v-theme-primary)) !important;
+        }
+    }
+}
+@media screen and (max-width:1279px) {
+    .mini-sidebar {
+        .v-navigation-drawer.v-navigation-drawer--left {
+            width: 290px !important;
+        }
+    }
+}

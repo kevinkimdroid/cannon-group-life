@@ -1,0 +1,239 @@
+const MainRoutes = {
+    path: '/main',
+    meta: {
+        requiresAuth: true
+    },
+    redirect: '/main',
+    component: () => import('@/layouts/full/FullLayout.vue'),
+    children: [
+        {
+            name: 'Home',
+            path: '/',
+            component: () => import('@/views/home/dashboard/MyDashboard.vue'),
+        },
+        {
+            name: 'MyDashboard',
+            path: '/dashboard',
+            component: () => import('@/views/home/dashboard/MyDashboard.vue'),
+        },
+        {
+            name: 'ViewProspect',
+            path: '/quotations/prospects/prospectsList/:clientCode',
+            component: () => import('@/views/quotations/prospects/ViewProspects.vue'),
+        },
+        {
+            name: 'ProspectsList',
+            path: '/quotations/prospects/prospectsList',
+            component: () => import('@/views/quotations/prospects/ProspectsList.vue'),
+        },
+        {
+            name: 'PolicyAdministration',
+            path: '/policyAdministration',
+            component: () => import('@/views/policyAdministration/Index.vue'),
+        },
+        {
+            name: 'CapturePolicy',
+            path: '/policyAdministration/:productCode/capture',
+            component: () => import('@/views/policyAdministration/policies/capture/PolicyCapture.vue'),
+        },
+        {
+            name: 'PolicyEndorsements',
+            path: '/policyAdministration/:productCode/endorsements',
+            component: () => import('@/views/policyAdministration/policies/PolicyEndorsement.vue'),
+        },
+        {
+            name: 'ClaimsManagement',
+            path: '/claimsManagement',
+            component: () => import('@/views/claimsManagement/claims/ClaimsList.vue'),
+        },
+        {
+            name: 'ViewClaim',
+            path: '/claimsManagement/:claimCode',
+            component: () => import('@/views/claimsManagement/claims/ViewClaim.vue'),
+        },
+        {
+            name: 'ClaimTypes',
+            path: '/claimsManagement',
+            component: () => import('@/views/claimsManagement/Index.vue'),
+        },
+        {
+            name: 'CalculateQuote',
+            path: '/quotations/calculate',
+            component: () => import('@/views/quotations/quotes/capture/Calculate.vue'),
+            props: true
+        },
+        {
+            name: 'QuoteSummary',
+            path: '/quotations/quotes/capture/calculate/summary',
+            component: () => import('@/views/quotations/quotes/capture/Summary.vue'),
+            props: true
+        },
+        {
+            name: 'ViewQuote',
+            path: '/quotations/quotes/quotesList/:quoteCode',
+            component: () => import('@/views/quotations/quotes/ViewQuote.vue'),
+        },
+        {
+            name: 'QuotesList',
+            path: '/quotations',
+            component: () => import('@/views/quotations/quotes/QuotesList.vue'),
+        },
+        {
+            name: 'CaptureProposal',
+            path: '/quotations/capture',
+            component: () => import('@/views/policyAdministration/policies/capture/PolicyCapture.vue'),
+        },
+        {
+            name: 'OtpForm',
+            path: '/quotations/proposals/otp',
+            component: () => import('@/views/policyAdministration/policies/capture/OtpForm.vue'),
+        },
+        {
+            name: 'PaymentMethod',
+            path: '/quotations/proposals/payment',
+            component: () => import('@/views/policyAdministration/policies/capture/PaymentMethod.vue'),
+        },
+        {
+            name: 'ViewProposal',
+            path: '/quotations/quotes/quotesList/viewProposal',
+            component: () => import('@/views/quotations/proposals/ViewProposal.vue'),
+        },
+        {
+            name: 'ProposalsList',
+            path: '/quotations/proposals/proposalsList',
+            component: () => import('@/views/quotations/proposals/ProposalsList.vue'),
+        },
+        {
+            name: 'ViewClient',
+            path: '/policyAdministration/clients/clientsList/:clientCode',
+            component: () => import('@/views/policyAdministration/clients/ViewClient.vue'),
+        },
+        {
+            name: 'ClientsList',
+            path: '/policyAdministration/clients/clientsList',
+            component: () => import('@/views/policyAdministration/clients/ClientsList.vue'),
+        },
+        {
+            name: 'ViewPolicy',
+            path: '/policyAdministration/:productCode/policies/:policyCode/:policyMemCode',
+            component: () => import('@/views/policyAdministration/policies/ViewPolicy.vue'),
+        },
+        {
+            name: 'PoliciesList',
+            path: '/policyAdministration/:productCode/policies',
+            component: () => import('@/views/policyAdministration/policies/PoliciesList.vue'),
+        },
+        {
+            name: 'ViewTransaction',
+            path: '/agents/commissionStatements/:ltrTransNo',
+            component: () => import('@/views/agents/ViewTransaction.vue'),
+        },
+        {
+            name: 'paymentsAdministration',
+            path: '/paymentsAdministration',
+            component: () => import('@/views/paymentsAdministration/Index.vue'),
+        },
+        {
+            name: 'CommissionStatements',
+            path: '/agents/commissionStatements',
+            component: () => import('@/views/agents/CommissionTransactionsList.vue'),
+        },
+        {
+            name: 'Commissions',
+            path: '/agents/commissions',
+            component: () => import('@/views/invoices/CommissionsList.vue'),
+        },
+        {
+            name: 'CommissionTransactionss',
+            path: '/agents/commissionTransactions',
+            component: () => import('@/views/transactions/CommissionsList.vue'),
+        },
+        {
+            name: 'Invoices',
+            path: '/agents/commissions/:ltrTransNo',
+            component: () => import('@/views/invoices/InvoicesList.vue'),
+        },
+        {
+            name: 'ServiceRequest',
+            path: '/agents/serviceRequest',
+            component: () => import('@/views/agents/ServiceRequest.vue'),
+        },
+        {
+            name: 'ViewOrganization',
+            path: '/configurations/organizations/:orgCode',
+            component: () => import('@/views/configurations/organizations/ViewOrganization.vue'),
+        },
+        {
+            name: 'OrganizationsList',
+            path: '/configurations/organizations',
+            component: () => import('@/views/configurations/organizations/OrganizationsList.vue'),
+        },
+        {
+            name: 'ProductsList',
+            path: '/configurations/products',
+            component: () => import('@/views/configurations/products/ProductsList.vue'),
+        },
+        {
+            name: 'ViewAgent',
+            path: '/agentAdministration/agents/agentsList/view',
+            component: () => import('@/views/agentAdministration/agents/ViewAgent.vue'),
+        },
+        {
+            name: 'ReferralsList',
+            path: '/userAdministration/referrals/referralsList',
+            component: () => import('@/views/policyAdministration/clients/ReferralsList.vue'),
+        },
+        {
+            name: 'AgentsList',
+            path: '/agentAdministration/agents/agentsList',
+            component: () => import('@/views/agentAdministration/agents/AgentsList.vue'),
+        },
+        {
+            name: 'UserProfile',
+            path: '/profile',
+            component: () => import('@/views/userProfile/Profile.vue')
+        },
+        {
+            name: 'SystemModules',
+            path: '/configurations/systemModules',
+            component: () => import('@/views/userAdministration/modules/ModulesList.vue')
+        },
+        {
+            name: 'SystemRoles',
+            path: '/configurations/systemRoles',
+            component: () => import('@/views/userAdministration/roles/RolesList.vue')
+        },
+        {
+            name: 'SystemUsers',
+            path: '/configurations/systemUsers',
+            component: () => import('@/views/userAdministration/users/UsersList.vue')
+        },
+        {
+            name: 'SystemClients',
+            path: '/configurations/users/clients',
+            component: () => import('@/views/userAdministration/users/ClientsList.vue')
+        },
+        {
+            name: 'Notes',
+            path: '/notes',
+            component: () => import('@/views/notes/Notes.vue')
+        },
+        {
+            name: 'Tasks',
+            path: '/tasks',
+            component: () => import('@/views/tasks/Task.vue')
+        },
+        {
+            name: 'Calendar',
+            path: '/calendar',
+            component: () => import('@/views/calendar/Calendar.vue')
+        },  
+        {
+            name: 'Notifications',
+            path: '/notifications',
+            component: () => import('@/views/notifications/Notification.vue')
+        },       
+    ]
+};
+
+export default MainRoutes;

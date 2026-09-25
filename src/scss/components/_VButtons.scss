@@ -1,0 +1,16 @@
+.v-btn-group .v-btn {
+    height: inherit !important;
+}
+
+.v-btn-group {
+    border-color: rgb(var(--v-theme-borderColor)) !important;
+}
+.v-btn{
+    text-transform: none;
+    letter-spacing: 0.01em;
+    border-radius: 10px;
+    font-weight: 600;
+}
+.v-btn--elevated:hover{
+    box-shadow: none;
+}

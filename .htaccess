@@ -1,0 +1,35 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # --- CORS CONFIG ---
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+    Header set Access-Control-Allow-Headers "Origin, X-Requested-With, Content-Type, Accept, Authorization"
+    Header set Access-Control-Allow-Credentials "true"
+
+    SetEnvIf Origin "https://agency.geminialife.co.ke" CORS_REQUEST
+    Header set Access-Control-Allow-Origin "%{HTTP_ORIGIN}e" env=CORS_REQUEST
+
+    # --- CACHE CONTROL FIX ---
+
+    # Don’t cache index.html (always fetch fresh version)
+    <FilesMatch "index.html$">
+        FileETag None
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+        Header set Pragma "no-cache"
+        Header set Expires 0
+    </FilesMatch>
+
+    # Cache static assets aggressively (with hash names)
+    <FilesMatch "\.(js|css|png|jpg|jpeg|gif|svg|woff2?|ttf|eot)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+
+    # Allow existing files and directories to load normally
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Redirect everything else to index.html (Vue SPA)
+    RewriteRule . /index.html [L]
+</IfModule>
