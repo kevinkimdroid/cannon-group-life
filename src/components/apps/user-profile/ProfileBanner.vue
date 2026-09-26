@@ -36,7 +36,7 @@ const getPolicies = computed(() => storePolicies.agentPolicies);
             <div class="banner-mask"></div>
             <div class="banner-copy">
                 <p class="banner-kicker">Profile Overview</p>
-                <h2 class="banner-title">Geminia Pension Portal</h2>
+                <h2 class="banner-title">Cannon Life</h2>
                 <p class="banner-subtitle">Manage your account details, requests, quotes and policy engagement from one place.</p>
             </div>
         </div>
@@ -102,7 +102,7 @@ const getPolicies = computed(() => storePolicies.agentPolicies);
 .banner-mask {
     position: absolute;
     inset: 0;
-    background: linear-gradient(100deg, rgba(7, 20, 58, 0.76) 0%, rgba(7, 20, 58, 0.3) 58%, rgba(7, 20, 58, 0.1) 100%);
+    background: linear-gradient(100deg, rgba(44, 38, 104, 0.82) 0%, rgba(44, 38, 104, 0.35) 58%, rgba(232, 112, 39, 0.18) 100%);
 }
 
 .banner-copy {
@@ -135,7 +135,7 @@ const getPolicies = computed(() => storePolicies.agentPolicies);
 }
 
 .avatar-border {
-    background-image: linear-gradient(135deg, #50b2fc, #f44c66);
+    background-image: linear-gradient(135deg, #352e74, #e87027);
     border-radius: 50%;
     width: 102px;
     height: 102px;
@@ -165,7 +165,7 @@ const getPolicies = computed(() => storePolicies.agentPolicies);
 }
 
 .stat-icon {
-    color: #2563eb;
+    color: #352e74;
 }
 
 .stat-value {

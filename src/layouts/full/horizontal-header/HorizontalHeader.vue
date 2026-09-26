@@ -34,7 +34,7 @@ const getCart = computed(() => {
 </script>
 
 <template>
-    <v-app-bar elevation="10" :priority="priority" height="64" class="horizontal-header" color="primary">
+    <v-app-bar elevation="10" :priority="priority" height="70" class="horizontal-header" color="white">
         <div :class="customizer.boxed ? 'maxWidth v-toolbar__content px-lg-0 px-4' : 'v-toolbar__content px-6'">
             <v-locale-provider v-if="customizer.setRTLLayout" rtl>
                 <div class="pt-2 pr-4 d-sm-flex d-none">

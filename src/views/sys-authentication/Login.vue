@@ -21,7 +21,7 @@ import LoginForm from '@/components/auth/LoginForm.vue';
             </v-col>
             <v-col cols="12" lg="5" xl="4" class="d-flex align-center justify-center bg-surface">
                 <div class="mt-xl-0 mt-5 mw-100">
-                    <h2 class="text-h3 font-weight-semibold mb-2">Welcome to Geminia Life Insurance</h2>
+                    <h2 class="text-h3 font-weight-semibold mb-2">Welcome to Cannon Life</h2>
                     <div class="text-subtitle-1 mb-6 d-flex align-center justify-center">Securing your financial future.</div>
                     <LoginForm />
                     <!--<h6 class="text-h6  text-medium-emphasis  d-flex align-center mt-6 font-weight-medium">

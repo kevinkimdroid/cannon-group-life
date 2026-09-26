@@ -1,11 +1,19 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router';
-import RtlLogo from '@/assets/images/logos/Rtllogo.svg';
+import logo from '@/assets/images/logos/cannon-logo.png';
 </script>
 <template>
     <div class="logo">
         <RouterLink to="/">
-            <img :src="RtlLogo" alt="home" />
+            <img :src="logo" alt="Cannon Life" />
         </RouterLink>
     </div>
 </template>
+
+<style scoped>
+.logo img {
+    height: 52px;
+    width: auto;
+    display: block;
+}
+</style>

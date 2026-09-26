@@ -30,7 +30,7 @@ const getCart = computed(() => {
 </script>
 
 <template>
-    <v-app-bar elevation="5" :priority="priority" height="64" color="secondary" id="top">
+    <v-app-bar elevation="5" :priority="priority" height="70" color="white" id="top">
         <!---LOGO RTL/LTR--->
         <v-locale-provider v-if="customizer.setRTLLayout" rtl>
             <div class="pt-2 d-sm-flex d-none">

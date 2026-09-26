@@ -40,7 +40,7 @@ const breadcrumbs = ref([
             <v-col cols="12">
                 <v-card elevation="0" class="profile-footer-note">
                     <v-card-text class="d-flex flex-wrap align-center justify-space-between">
-                        <p class="mb-0 note-title">Pension Portal Profile Center</p>
+                        <p class="mb-0 note-title">Cannon Life Profile</p>
                         <p class="mb-0 note-subtitle">Keep your profile details accurate to ensure smooth service and policy support.</p>
                     </v-card-text>
                 </v-card>

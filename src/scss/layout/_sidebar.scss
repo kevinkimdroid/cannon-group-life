@@ -2,15 +2,14 @@
 .leftSidebar {
     box-shadow: 4px 0 16px rgba(4, 18, 48, 0.28) !important;
     border-right: 1px solid rgba(255, 255, 255, 0.08);
-    background: #1f4b95;
+    background: #2c2668;
     position: relative;
 
-    // Keep the drawer content area on the same dark background so menu text does not disappear on white.
     .v-navigation-drawer__content,
     .scrollnavbar,
     .sidebar-content,
     .v-list {
-        background: #1f4b95 !important;
+        background: #2c2668 !important;
     }
 
     .logo {
@@ -26,7 +25,7 @@
         display: block;
     }
     .profile {
-        background: linear-gradient(120deg, rgba(21, 93, 187, 0.92), rgba(37, 143, 218, 0.84)),
+        background: linear-gradient(120deg, rgba(44, 38, 104, 0.94), rgba(232, 112, 39, 0.78)),
           url("@/assets/images/backgrounds/user-info.jpg") no-repeat;
         background-size: cover;
         background-position: center;
@@ -195,9 +194,9 @@
 
         > .v-list-item.v-list-item--active,
         .v-list-item--active > .v-list-item__overlay {
-            background: linear-gradient(90deg, #1bb0e5 0%, #21b9ea 100%);
+            background: #e87027;
             color: white;
-            box-shadow: 0 8px 16px rgba(3, 30, 79, 0.28);
+            box-shadow: 0 8px 16px rgba(42, 24, 8, 0.28);
             transform: none;
         }
 
@@ -206,9 +205,9 @@
 
             > .v-list-item--active,
             > .v-list-item--active:hover {
-                background: linear-gradient(90deg, #1bb0e5 0%, #21b9ea 100%);
+                background: #e87027;
                 color: white;
-                box-shadow: 0 8px 16px rgba(3, 30, 79, 0.28);
+                box-shadow: 0 8px 16px rgba(42, 24, 8, 0.28);
             }
 
             .v-list-group__items .v-list-item.v-list-item--active,

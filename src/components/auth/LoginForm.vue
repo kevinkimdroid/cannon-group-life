@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-//import { useAuthStore } from '@/stores/auth';
 import { useAuthStore } from '@/stores/sys-auth/authenticate';
 import { Form } from 'vee-validate';
 
@@ -25,7 +24,7 @@ function validate(_values: any, { setErrors }: any) {
 </script>
 
 <template>
-    <Form @submit="validate" v-slot="{ errors, isSubmitting }" class="mt-3 login-form">
+    <Form @submit="validate" v-slot="{ errors, isSubmitting }" class="login-form">
         <div v-if="errors.apiError" class="mt-2">
             <v-alert color="error" variant="tonal" class="mb-4">
                 <template v-slot:prepend>
@@ -34,7 +33,7 @@ function validate(_values: any, { setErrors }: any) {
                 <div>{{ errors.apiError }}</div>
             </v-alert>
         </div>
-        <v-label class="text-subtitle-2 font-weight-medium pb-2 label-text">Username</v-label>
+        <v-label class="field-label">Username</v-label>
         <VTextField
             v-model="username"
             :error-messages="errors.username"
@@ -43,9 +42,9 @@ function validate(_values: any, { setErrors }: any) {
             variant="outlined"
             density="comfortable"
             prepend-inner-icon="mdi-account-outline"
-            placeholder="Enter username"
+            placeholder="Enter your username"
         ></VTextField>
-        <v-label class="text-subtitle-2 font-weight-medium pb-2 label-text">Password</v-label>
+        <v-label class="field-label">Password</v-label>
         <VTextField
             v-model="password"
             :error-messages="errors.password"
@@ -55,114 +54,118 @@ function validate(_values: any, { setErrors }: any) {
             :type="showPassword ? 'text' : 'password'"
             :append-inner-icon="showPassword ? 'mdi-eye-off' : 'mdi-eye'"
             prepend-inner-icon="mdi-lock-outline"
-            @click:append-inner="showPassword = !showPassword" 
+            @click:append-inner="showPassword = !showPassword"
             class="pwdInput"
-            placeholder="Enter password"
+            placeholder="Enter your password"
         ></VTextField>
-        <div class="form-meta-row d-flex flex-wrap align-center my-4">
+        <div class="form-meta d-flex align-center">
             <v-checkbox v-model="rememberMe" hide-details density="compact" color="primary" class="remember-box">
                 <template v-slot:label>
-                    <span class="remember-label">Remember me</span>
+                    <span class="remember-label">Keep me signed in</span>
                 </template>
             </v-checkbox>
-            <div class="ml-sm-auto">
-                <RouterLink to="/auth/forgot-password" class="text-primary text-decoration-none text-body-2 opacity-1 font-weight-medium forgot-link"
-                    >Forgot Password ?</RouterLink
-                >
-            </div>
+            <RouterLink to="/auth/forgot-password" class="forgot-link">Forgot password?</RouterLink>
         </div>
         <v-btn class="login-btn" size="large" :loading="isSubmitting" color="primary" :disabled="valid" block type="submit" flat>
-            Sign In
+            Sign in
         </v-btn>
     </Form>
 </template>
 
 <style scoped>
-.label-text {
-    color: #203457;
-    font-size: clamp(11px, 0.8vw, 12.5px);
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
+.field-label {
+    display: block;
+    color: #4a4560;
+    font-size: 13px;
     font-weight: 600;
-}
-
-.login-form {
-    background: transparent;
-    border: 0;
-    border-radius: 0;
-    padding: 0;
+    margin-bottom: 6px;
 }
 
 .login-form :deep(.v-field) {
     border-radius: 10px;
-    background: rgba(255, 255, 255, 0.92);
-    min-height: clamp(48px, 3.8vw, 58px);
+    background: #f8f7fc;
+    min-height: 48px;
 }
 
 .login-form :deep(.v-field--variant-outlined .v-field__outline) {
-    color: #c3d3ee;
+    color: #d5d5d5;
 }
 
 .login-form :deep(.v-field--focused .v-field__outline) {
-    color: #2563eb;
+    color: #352e74;
 }
 
 .login-form :deep(.v-field input) {
-    color: #0f172a;
-    font-size: clamp(0.92rem, 1.1vw, 1.04rem);
-    font-weight: 500;
+    color: #2a2448;
+    font-size: 15px;
 }
 
 .login-form :deep(.v-field input::placeholder) {
-    color: #64748b;
+    color: #9a95a8;
     opacity: 1;
 }
 
 .login-form :deep(.v-field__prepend-inner .v-icon),
 .login-form :deep(.v-field__append-inner .v-icon) {
-    color: #6a86b8;
+    color: #8d879c;
+    opacity: 1;
 }
 
-.login-btn {
-    min-height: clamp(48px, 3.6vw, 56px);
-    letter-spacing: 0.02em;
-    font-weight: 700;
-    border-radius: 8px;
-    font-size: clamp(0.98rem, 1.25vw, 1.1rem);
-    background: linear-gradient(90deg, #0f4fb2 0%, #3b82f6 100%) !important;
-    box-shadow: 0 10px 20px rgba(37, 99, 235, 0.28);
-}
-
-.forgot-link {
-    color: #2563eb !important;
-    font-size: clamp(0.82rem, 0.95vw, 0.9rem);
-}
-
-.remember-label {
-    color: #334155;
-    font-size: clamp(0.8rem, 0.95vw, 0.88rem);
+.form-meta {
+    margin: 8px 0 18px;
 }
 
 .remember-box {
-    margin-left: -8px;
+    margin-left: -6px;
+}
+
+.remember-label {
+    color: #4a4560;
+    font-size: 13px;
+}
+
+.forgot-link {
+    margin-left: auto;
+    color: #352e74;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.forgot-link:hover {
+    text-decoration: underline;
+}
+
+.login-btn {
+    min-height: 48px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    background: linear-gradient(90deg, #352e74 0%, #4a3f92 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 10px 18px rgba(53, 46, 116, 0.28);
+}
+
+.login-btn:hover {
+    background: #2a2460 !important;
 }
 
 .login-form :deep(.v-selection-control__input > .v-icon) {
-    color: #2563eb;
+    color: #352e74;
 }
 
 @media (max-width: 599px) {
-    .form-meta-row {
-        row-gap: 8px;
+    .form-meta {
+        flex-wrap: wrap;
+        row-gap: 4px;
     }
 
-    .remember-box {
-        margin-left: -4px;
-    }
-
-    .form-meta-row > .ml-sm-auto {
-        margin-left: 0 !important;
+    .forgot-link {
+        margin-left: 0;
         width: 100%;
+        padding-left: 8px;
     }
 }
 </style>

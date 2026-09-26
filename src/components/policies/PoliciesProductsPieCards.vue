@@ -419,7 +419,7 @@ function modifyPolicy(row: any) {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #eef5ff;
+    background: #f3f1f8;
     border: 1px solid #dbe7fb;
     margin-left: 14px;
 }

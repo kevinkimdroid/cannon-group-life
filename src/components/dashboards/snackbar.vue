@@ -26,7 +26,7 @@ export default {
         <div class="d-flex gap-2">
             <InfoCircleIcon size="22" />
             <div class="">
-                <h5 class="text-body-1">Welcome to Geminia Life Insurance</h5>
+                <h5 class="text-body-1">Welcome to Cannon Life</h5>
                 <p class="text-12">Happy working {{ useAuthStore?.user?.user?.userFullName }}!</p>
             </div>
         </div>

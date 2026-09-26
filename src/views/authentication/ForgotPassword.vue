@@ -1,180 +1,241 @@
 <script setup lang="ts">
 import ResetPassword from '@/components/auth/ForgotForm.vue';
-import geminialogo from '@/assets/images/logos/geminia-logo.png';
+import cannonLogo from '@/assets/images/logos/cannon-logo.png';
 </script>
 
 <template>
-    <div class="auth-page pa-0">
-        <v-row class="h-100vh mh-100 auth ma-0 auth-shell">
-            <v-col cols="12" lg="6" xl="7" class="hero-panel d-none d-lg-flex">
-                <div class="hero-content">
-                    <p class="hero-tag">Geminia Pension Portal</p>
-                    <h1 class="hero-title">Reset access, continue operations.</h1>
-                    <p class="hero-subtitle">Recover your account securely and get back to managing pension members, contributions and benefits.</p>
-                </div>
-            </v-col>
-            <v-col cols="12" lg="6" xl="5" class="signin-panel d-flex align-center justify-center">
-                <div class="signin-card w-100">
-                    <div class="panel-top-link">Account Recovery</div>
-                    <div class="img-responsive d-flex justify-content-center mb-4">
-                        <img :src="geminialogo" alt="geminia life" height="58" class="d-block mx-auto" />
-                    </div>
-                    <h2 class="signin-title text-h5 font-weight-bold mb-1">Forgot your password?</h2>
-                    <p class="signin-helper text-body-2 mb-6">Enter your username and we will help you reset your access.</p>
-                    <ResetPassword />
-                    <v-btn size="large" variant="tonal" color="primary" to="/auth/login" block class="mt-4 back-btn">Back to Login</v-btn>
-                    <div class="powered-text text-caption mt-8">
-                        Powered by <a href="https://agilecraft.co.ke" target="_blank" rel="noopener">AgileCraft Technologies</a> © 2015 - {{ new Date().getFullYear() }}.
-                    </div>
-                </div>
-            </v-col>
-        </v-row>
+    <div class="agile-login">
+        <section class="agile-visual">
+            <img src="/assets/images/cannon-login.jpg" alt="" class="agile-visual-image" />
+            <div class="agile-visual-shade"></div>
+            <div class="agile-visual-copy">
+                <p class="agile-kicker">Account recovery</p>
+                <h2>Get back into Cannon Life.</h2>
+                <ul>
+                    <li>Enter the username on your staff account</li>
+                    <li>We send a reset link to your email</li>
+                    <li>Choose a new password and sign in</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="agile-panel">
+            <span class="orb orb-navy"></span>
+            <span class="orb orb-orange"></span>
+            <div class="agile-card">
+                <div class="brand-stripe"></div>
+                <img :src="cannonLogo" alt="Cannon Life" class="agile-logo" />
+                <h1 class="agile-title">Forgot password?</h1>
+                <p class="agile-subtitle">Enter your username and we will send a reset link.</p>
+                <ResetPassword />
+                <v-btn size="large" variant="outlined" color="primary" to="/auth/login" block class="mt-4 back-btn">Back to sign in</v-btn>
+                <p class="agile-powered">
+                    Powered by
+                    <a href="https://agilecraft.co.ke" target="_blank" rel="noopener">AgileCraft Technologies</a>
+                    © 2015 - {{ new Date().getFullYear() }}.
+                </p>
+            </div>
+        </section>
     </div>
 </template>
 
 <style scoped>
-.auth-page {
-    background:
-        radial-gradient(1200px 640px at 12% -8%, rgba(37, 99, 235, 0.08), transparent 58%),
-        linear-gradient(135deg, #eef3fb 0%, #ebf1fb 44%, #f8fafe 100%);
-    font-family: "Futura", "Trebuchet MS", Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: geometricPrecision;
+.agile-login {
+    min-height: 100vh;
+    display: flex;
+    background: #f6f4fb;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
-.auth-shell {
-    overflow: hidden;
-}
-
-.hero-panel {
-    background-image: url('/assets/images/auth-bg.jpg');
-    background-size: cover;
-    background-position: center;
+.agile-visual {
     position: relative;
-    align-items: flex-end;
-    padding: 56px;
-    color: #ffffff;
+    flex: 1.2 1 0;
+    min-height: 100vh;
+    overflow: hidden;
+    display: none;
 }
 
-.hero-content {
+.agile-visual-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 18%;
+    display: block;
+}
+
+.agile-visual-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(44, 38, 104, 0.18) 0%, rgba(44, 38, 104, 0.28) 42%, rgba(28, 22, 72, 0.88) 100%);
+}
+
+.agile-visual-copy {
+    position: absolute;
+    left: 40px;
+    right: 48px;
+    bottom: 44px;
+    color: #ffffff;
+    max-width: 520px;
+}
+
+.agile-kicker {
+    margin: 0 0 10px;
+    color: #ff3b3b;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.agile-visual-copy h2 {
+    margin: 0 0 18px;
+    font-size: clamp(32px, 3vw, 46px);
+    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.agile-visual-copy ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.agile-visual-copy li {
+    position: relative;
+    margin: 0 0 8px;
+    padding-left: 18px;
+    font-size: 15px;
+}
+
+.agile-visual-copy li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #e87027;
+}
+
+.agile-panel {
+    position: relative;
+    flex: 0.9 1 460px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+    background:
+        radial-gradient(420px 280px at 0% 0%, rgba(53, 46, 116, 0.16), transparent 70%),
+        radial-gradient(380px 260px at 100% 100%, rgba(232, 112, 39, 0.2), transparent 72%),
+        linear-gradient(165deg, #f7f5fc 0%, #fff8f3 100%);
+    padding: 28px 20px;
+}
+
+.orb {
+    position: absolute;
+    pointer-events: none;
+}
+
+.orb-navy {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: #352e74;
+    top: -50px;
+    right: -40px;
+}
+
+.orb-orange {
+    width: 220px;
+    height: 140px;
+    border-radius: 80px 80px 24px 80px;
+    background: #e87027;
+    right: -30px;
+    top: 48px;
+    transform: rotate(18deg);
+}
+
+.agile-card {
     position: relative;
     z-index: 1;
-    max-width: 580px;
-    background: rgba(7, 20, 58, 0.58);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 14px;
-    padding: 18px 20px;
-    backdrop-filter: blur(1px);
-}
-
-.hero-tag {
-    font-size: 12px;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-    opacity: 0.94;
-    font-weight: 700;
-}
-
-.hero-title {
-    font-size: 44px;
-    line-height: 1.08;
-    margin-bottom: 12px;
-    text-wrap: balance;
-    max-width: 560px;
-}
-
-.hero-subtitle {
-    font-size: 18px;
-    line-height: 1.45;
-    margin-bottom: 0;
-    max-width: 560px;
-    opacity: 0.93;
-    font-weight: 500;
-}
-
-.signin-panel {
-    background:
-        radial-gradient(560px 340px at 20% 10%, rgba(66, 153, 225, 0.2), transparent 65%),
-        radial-gradient(420px 300px at 90% 85%, rgba(79, 70, 229, 0.16), transparent 70%),
-        linear-gradient(145deg, #eef4ff 0%, #e4edfb 100%);
-    padding: 52px 44px;
-    position: relative;
+    width: 100%;
+    max-width: 440px;
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 18px;
+    padding: 28px 28px 22px;
+    box-shadow: 0 24px 50px rgba(42, 36, 72, 0.14);
     overflow: hidden;
 }
 
-.signin-card {
-    max-width: 500px;
-    background: rgba(255, 255, 255, 0.78);
-    backdrop-filter: blur(6px);
-    border-radius: 20px;
-    padding: 34px 30px 26px;
-    border: 1px solid rgba(186, 206, 238, 0.8);
-    box-shadow: 0 18px 34px rgba(15, 23, 42, 0.12);
-    position: relative;
-    z-index: 2;
+.brand-stripe {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #352e74 0 46%, #e87027 46% 78%, #fc0000 78% 100%);
 }
 
-.panel-top-link {
-    color: #2f4f84;
-    text-align: right;
-    font-size: 0.82rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    margin-bottom: 22px;
+.agile-logo {
+    display: block;
+    height: 84px;
+    width: auto;
+    margin: 8px auto 18px;
 }
 
-.signin-title {
-    line-height: 1.2;
-    color: #0f1b34;
-    font-size: 2.1rem !important;
-    letter-spacing: -0.02em;
+.agile-title {
+    margin: 0;
     text-align: center;
+    font-size: 30px;
+    font-weight: 700;
+    color: #2a2448;
 }
 
-.signin-helper {
-    color: #475569;
-    font-size: 1.02rem;
-    line-height: 1.35;
-    font-weight: 500;
+.agile-subtitle {
+    margin: 6px 0 18px;
     text-align: center;
+    color: #6b657f;
+    font-size: 14px;
 }
 
 .back-btn {
-    min-height: 52px;
-    font-weight: 600;
+    min-height: 46px;
     border-radius: 10px;
+    text-transform: none;
+    font-weight: 600;
 }
 
-.powered-text a {
-    color: #2156b7;
-    font-weight: 500;
-    text-decoration: none;
-}
-
-.powered-text {
-    color: #5b6f92;
-    margin-top: 34px !important;
+.agile-powered {
+    margin: 16px 0 0;
     text-align: center;
+    color: #8a849c;
+    font-size: 12px;
 }
 
-.powered-text a:hover {
-    text-decoration: underline;
+.agile-powered a {
+    color: #352e74;
+    text-decoration: none;
+    font-weight: 600;
 }
 
-@media (max-width: 1264px) {
-    .signin-panel {
-        min-height: 100vh;
-        padding: 28px 20px;
+@media (min-width: 960px) {
+    .agile-visual {
+        display: block;
+    }
+}
+
+@media (max-width: 959px) {
+    .agile-panel {
         background:
-            radial-gradient(500px 320px at 20% 10%, rgba(66, 153, 225, 0.2), transparent 65%),
-            linear-gradient(145deg, #eef4ff 0%, #e4edfb 100%);
+            linear-gradient(180deg, rgba(28, 22, 72, 0.55), rgba(28, 22, 72, 0.72)),
+            url('/assets/images/cannon-login.jpg') center 18% / cover no-repeat;
     }
 
-    .signin-card {
-        max-width: 520px;
-        width: 100%;
-        padding: 28px 22px 22px;
+    .orb {
+        display: none;
     }
 }
 </style>

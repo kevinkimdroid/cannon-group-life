@@ -45,25 +45,23 @@ function validate(values: any, { setErrors }: any) {
 
 <style scoped>
 .label-text {
-    color: #203457;
-    font-size: 12.5px;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
+    color: #4a4560;
+    font-size: 13px;
     font-weight: 600;
 }
 
 .forgot-form :deep(.v-field) {
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.92);
-    min-height: 58px;
+    border-radius: 4px;
+    background: #ffffff;
+    min-height: 46px;
 }
 
 .forgot-form :deep(.v-field--variant-outlined .v-field__outline) {
-    color: #c3d3ee;
+    color: #d5d5d5;
 }
 
 .forgot-form :deep(.v-field--focused .v-field__outline) {
-    color: #2563eb;
+    color: #352e74;
 }
 
 .forgot-form :deep(.v-field input) {
@@ -78,16 +76,18 @@ function validate(values: any, { setErrors }: any) {
 }
 
 .forgot-form :deep(.v-field__prepend-inner .v-icon) {
-    color: #6a86b8;
+    color: #8d879c;
 }
 
 .reset-btn {
-    min-height: 56px;
-    letter-spacing: 0.02em;
-    font-weight: 700;
-    border-radius: 10px;
-    font-size: 1.05rem;
-    background: linear-gradient(90deg, #0f4fb2 0%, #3b82f6 100%) !important;
-    box-shadow: 0 10px 20px rgba(37, 99, 235, 0.28);
+    min-height: 46px;
+    letter-spacing: 0.01em;
+    font-weight: 600;
+    border-radius: 4px;
+    font-size: 16px;
+    text-transform: none;
+    background: #352e74 !important;
+    color: #ffffff !important;
+    box-shadow: none;
 }
 </style>

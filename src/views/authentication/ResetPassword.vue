@@ -7,7 +7,7 @@ import ResetPassword from '@/components/auth/ResetForm.vue';
 <template>
     <div class="pa-3">
         <v-row class="h-100vh mh-100 auth">
-            <v-col cols="12" lg="8" xl="8" xxl="9" class="d-lg-flex align-center justify-center authentication position-relative" style="background-image: url('/assets/images/auth-bg.jpg'); background-size: 100% 100%;">
+            <v-col cols="12" lg="8" xl="8" xxl="9" class="d-lg-flex align-center justify-center authentication position-relative" style="background-image: url('/assets/images/cannon-login.jpg'); background-size: cover; background-position: center;">
                 <div class="auth-header pt-sm-6 pt-2 px-sm-6 px-3 pb-sm-6 pb-0">
                     <div class="position-relative">
                         <!-- <Logo /> -->

@@ -66,7 +66,7 @@ const authStore = useAuthStore();
 }
 
 .section-kicker {
-    color: #2563eb;
+    color: #352e74;
     font-size: 0.74rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -82,7 +82,7 @@ const authStore = useAuthStore();
 }
 
 .detail-icon {
-    color: #2563eb;
+    color: #352e74;
 }
 
 .tile-label {

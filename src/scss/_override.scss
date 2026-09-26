@@ -39,12 +39,12 @@ html {
     width: 40px;
 }
 
-// Geminia CRM visual baseline
+// Cannon Life visual baseline
 .v-card {
     border-radius: 14px !important;
-    border: 1px solid #e3eaf3;
-    background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
-    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06) !important;
+    border: 1px solid #e7e4f0;
+    background: linear-gradient(180deg, #ffffff 0%, #fbfbfe 100%);
+    box-shadow: 0 8px 22px rgba(42, 36, 72, 0.06) !important;
 }
 
 .v-card .v-card-title {
@@ -69,11 +69,11 @@ html {
 }
 
 .v-field--focused {
-    box-shadow: inset 0 0 0 1px #8ec5ff, 0 0 0 3px rgba(59, 130, 246, 0.12);
+    box-shadow: inset 0 0 0 1px #352e74, 0 0 0 3px rgba(53, 46, 116, 0.14);
 }
 
 .v-main {
-    background: linear-gradient(180deg, #f6f9ff 0%, #f2f7fd 100%) !important;
+    background: linear-gradient(180deg, #f7f6fb 0%, #f3f1f8 100%) !important;
 }
 
 .v-chip {
