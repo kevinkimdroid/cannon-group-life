@@ -52,7 +52,7 @@ const chartSeries = computed(() => [
 
 const chartOptions = computed(() => {
   return {
-    colors: ["#1a3f9f"],
+    colors: ["#ffffff"],
     grid: {
       show: false,
       padding: {
@@ -74,7 +74,7 @@ const chartOptions = computed(() => {
     stroke: {
       curve: "smooth",
       width: 3,
-      colors: "#5a7cc8",
+      colors: "#ffe4cc",
     },
     tooltip: {
       theme: "dark",
@@ -91,9 +91,9 @@ onMounted(() => {
     <VCard elevation="0" class="overflow-hidden stat-card stat-card--pending">
         <v-card-text>
             <div class="d-flex align-center">
-                <v-icon size="28" class="stat-icon">mdi-chart-donut</v-icon>
+                <v-icon size="22" class="stat-icon">mdi-clock-outline</v-icon>
                 <div class="mx-4">
-                    <h3 class="text-h6 font-weight-bold">Total pending service requests in the month</h3>
+                    <h3 class="text-h6 font-weight-bold">Pending</h3>
                     <div class="text-body-2 stat-month">{{ currentMonthLabel }}</div>
                 </div>
             </div>
@@ -114,39 +114,44 @@ onMounted(() => {
 
 <style scoped>
 .stat-card {
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.1);
+    border-radius: 16px;
+    border: 1px solid #ece7f4;
+    box-shadow: 0 8px 20px rgba(44, 38, 104, 0.05);
 }
 
 .stat-card--pending {
-    background: #ffffff;
-    color: #0f172a;
-    border: 1px solid #e3ecf9;
+    background: linear-gradient(155deg, #f4a15a 0%, #d65a12 100%);
+    color: #ffffff;
+    border: 0;
+}
+
+.stat-card--pending h3,
+.stat-card--pending .stat-month,
+.stat-card--pending .stat-value {
+    color: #ffffff;
 }
 
 .stat-icon {
     opacity: 1;
-    color: #1a3f9f;
-    background: #ebf0ff;
-    border: 1px solid #d8e3ff;
-    border-radius: 50%;
-    padding: 6px;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 8px;
 }
 
 .stat-month {
-    color: #667085;
+    color: rgba(255, 255, 255, 0.82);
     font-size: 12px;
 }
 
 .stat-value {
-    color: #0f172a;
-    letter-spacing: 0.02em;
-    font-size: 1.35rem;
+    color: #ffffff;
+    letter-spacing: -0.03em;
+    font-size: 2rem;
 }
 
 .text-h6 {
-    color: #0f172a;
+    color: #ffffff;
     line-height: 1.25;
 }
 

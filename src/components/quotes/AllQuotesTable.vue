@@ -42,13 +42,13 @@ const sortedQuotes = computed(() => {
 
 /*Header Data*/
 const quoteHeaders : any = ref([
-    { title: "", align: 'start', sortable: false, key: 'productIDImage' },
     { title: 'Quote No.', align: 'start', key: 'quoteCode' },
     { title: 'Client', align: 'start', key: 'clientName' },
     { title: 'Product', align: 'start', key: 'productDesc' },
+    { title: 'Status', align: 'start', key: 'quoteStatus' },
     { title: 'Effective Date', align: 'start', key: 'quoteEffectiveDate' },
-    { title: 'Premium', align: 'start', key: 'quotePremium'}, //change to status on the endpoint.
-    { title: 'Actions', align: 'end', key: 'actions', sortable: false },
+    { title: 'Premium', align: 'start', key: 'quotePremium'},
+    { title: '', align: 'end', key: 'actions', sortable: false },
 ])
 
 const filtrable = ref('') 
@@ -79,10 +79,9 @@ function createQuote() {
 }
 
 .quotes-toolbar {
-    background: linear-gradient(180deg, #ffffff 0%, #f5f9ff 100%);
-    border: 1px solid #e5edf7;
-    border-radius: 12px;
-    padding: 12px 12px 10px;
+    background: #ffffff;
+    border-bottom: 1px solid #efeaf6;
+    padding: 14px 14px 10px;
 }
 
 .search-field :deep(.v-field) {
@@ -97,10 +96,10 @@ function createQuote() {
 }
 
 .quotes-data-table :deep(thead th) {
-    background: #f7faff;
-    color: #344054;
+    background: #f6f4fb;
+    color: #352e74;
     font-weight: 700;
-    border-bottom: 1px solid #e4ecf7;
+    border-bottom: 1px solid #e7e4f0;
 }
 
 .quotes-data-table :deep(tbody tr:hover) {
@@ -136,7 +135,7 @@ function createQuote() {
 <template>
     <v-row>
         <v-col cols="12">
-            <UiParentCard title="Quotations" class="mt-6 quotes-table-card">
+            <UiParentCard title="Quotations" class="quotes-table-card">
                 <!--<v-text-field v-model="customsearch" append-inner-icon="mdi-magnify" label="Search (UPPER CASE ONLY)"
                     single-line hide-details class="mb-5" />-->
                 <v-card-title class="d-flex align-center quotes-toolbar"> 
@@ -163,11 +162,8 @@ function createQuote() {
                 </div>
                 <v-data-table items-per-page="10" :headers="quoteHeaders" :items="sortedQuotes" v-model:search="filtrable"
                     class="border rounded-md quotes-data-table" @click:row="selectedQuote">
-                    <template v-slot:item.productIDImage="{ item }">
-                        <div class="p-2">
-                            <!--<v-img src="@/assets/images/profile/avatar.jpg" height="100px"></v-img>-->
-                            <img src="@/assets/images/profile/user-7.jpg" width="45px" class="rounded-circle img-fluid" alt="Julia" />
-                        </div>
+                    <template #item.quoteStatus="{ item }">
+                        <v-chip size="small" variant="tonal" color="primary">{{ item.quoteStatus || 'New' }}</v-chip>
                     </template>
                     <template #item.quoteEffectiveDate="{ item }">
                         {{ $formatDate(item.quoteEffectiveDate) }}
@@ -182,9 +178,10 @@ function createQuote() {
                     </template>
                     <template #no-data>
                         <div class="empty-state">
-                            <v-icon size="34" color="grey">mdi-file-document-outline</v-icon>
-                            <p class="mb-0">No quotations available yet.</p>
-                            <p class="text-caption mb-0">Click `New Quote` to create your first quotation.</p>
+                            <v-icon size="36" color="primary">mdi-file-document-plus-outline</v-icon>
+                            <p class="mb-1 font-weight-bold">No quotations yet</p>
+                            <p class="text-caption mb-3">Start a quotation for a new client, or search again if you expected existing quotes.</p>
+                            <v-btn color="primary" flat class="action-btn" @click="createQuote()">New Quote</v-btn>
                         </div>
                     </template>
                 </v-data-table>

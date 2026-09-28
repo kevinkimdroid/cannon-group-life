@@ -240,7 +240,7 @@ const tab = ref(null);
                 <v-card-text>
                     <v-row>
                         <v-col cols="12" lg="2" md="2">
-                            <img src="@/assets/images/profile/user-7.jpg" width="90px" class="rounded-circle img-fluid" alt="Cannon Life" />
+                            <img src="@/assets/images/profile/user-7.jpg" width="90px" class="rounded-circle img-fluid" alt="Cannon Group Life and Pension" />
                         </v-col>
                         <v-col cols="12" lg="7" md="7">
                             <v-row>

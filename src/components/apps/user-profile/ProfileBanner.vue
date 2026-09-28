@@ -36,7 +36,7 @@ const getPolicies = computed(() => storePolicies.agentPolicies);
             <div class="banner-mask"></div>
             <div class="banner-copy">
                 <p class="banner-kicker">Profile Overview</p>
-                <h2 class="banner-title">Cannon Life</h2>
+                <h2 class="banner-title">Cannon Group Life and Pension</h2>
                 <p class="banner-subtitle">Manage your account details, requests, quotes and policy engagement from one place.</p>
             </div>
         </div>

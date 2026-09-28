@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, watch, ref } from 'vue';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { useStore } from 'vuex';
 import { useProductsStore } from '@/stores/products/Product';
 import { useQuotesStore } from '@/stores/quotes/Quote';
@@ -9,12 +9,23 @@ import { useAuthStore } from '@/stores/auth';
 const authStore = useAuthStore();
 
 const router = useRouter();
+const route = useRoute();
 const storeState = useStore();
 const store = useProductsStore();
 const storeQuote = useQuotesStore();
 
 onMounted(() => {
     store.fetchAllProducts();
+    if (typeof route.query.surname === 'string') surname.value = route.query.surname;
+    if (typeof route.query.otherNames === 'string') otherNames.value = route.query.otherNames;
+    if (typeof route.query.email === 'string') email.value = route.query.email;
+});
+
+watch(getProducts, (list) => {
+    const code = route.query.productCode;
+    if (typeof code !== 'string' || selectedProduct.value) return;
+    const match = list.find((item) => item.productCode === code);
+    if (match) selectedProduct.value = match;
 });
  
 let getProducts = computed(() => {

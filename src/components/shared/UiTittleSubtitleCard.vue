@@ -20,8 +20,9 @@ const props = defineProps({
 <style scoped>
 .title-subtitle-card {
     border-radius: 14px;
-    border: 1px solid #e3eaf3;
-    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+    border: 1px solid #eadfef;
+    background: linear-gradient(180deg, #fffdfb 0%, #f6f1ea 100%);
+    box-shadow: 0 10px 24px rgba(44, 38, 104, 0.08);
 }
 
 .card-subtitle {

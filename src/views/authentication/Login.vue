@@ -15,8 +15,8 @@ const highlights = [
             <img src="/assets/images/cannon-login.jpg" alt="" class="agile-visual-image" />
             <div class="agile-visual-shade"></div>
             <div class="agile-visual-copy">
-                <p class="agile-kicker">Cannon Group</p>
-                <h2>One workspace for life, general and asset.</h2>
+                <p class="agile-kicker">Cannon</p>
+                <h2>Group Life and Pension</h2>
                 <ul>
                     <li>Members, policies and contributions</li>
                     <li>Claims and benefit requests</li>
@@ -32,9 +32,9 @@ const highlights = [
 
             <div class="agile-card">
                 <div class="brand-stripe"></div>
-                <img :src="cannonLogo" alt="Cannon Life" class="agile-logo" />
+                <img :src="cannonLogo" alt="Cannon Group Life and Pension" class="agile-logo" />
                 <h1 class="agile-title">Sign in</h1>
-                <p class="agile-subtitle">Use your staff account to open the Cannon Life workspace.</p>
+                <p class="agile-subtitle">Use your staff account to open Cannon Group Life and Pension.</p>
                 <LoginForm />
                 <div class="highlights">
                     <div v-for="item in highlights" :key="item.label" class="highlight">

@@ -2,6 +2,7 @@
 import { RouterView } from 'vue-router';
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
+import { useDisplay } from 'vuetify';
 import VerticalSidebarVue from './vertical-sidebar/VerticalSidebar.vue';
 import VerticalHeaderVue from './vertical-header/VerticalHeader.vue';
 import HorizontalHeader from './horizontal-header/HorizontalHeader.vue';
@@ -11,6 +12,7 @@ import { useCustomizerStore } from '../../stores/customizer';
 import { SettingsIcon, PhoneIcon } from 'vue-tabler-icons';
 const customizer = useCustomizerStore();
 const route = useRoute();
+const { lgAndUp } = useDisplay();
 const dashboardRouteNames = new Set(['Home', 'MyDashboard']);
 const isDashboardPage = computed(() => dashboardRouteNames.has(String(route.name)));
 
@@ -36,7 +38,7 @@ const shouldBoxLayout = computed(() => {
             <v-navigation-drawer app temporary elevation="10" location="left" v-model="customizer.Customizer_drawer" width="320" class="left-customizer">
                 <Customizer />
             </v-navigation-drawer>
-            <VerticalHeaderVue v-if="!customizer.setHorizontalLayout" />
+            <VerticalHeaderVue v-if="!customizer.setHorizontalLayout && !lgAndUp" />
             <VerticalSidebarVue v-if="!customizer.setHorizontalLayout" />
             <HorizontalHeader v-if="customizer.setHorizontalLayout" />
             <HorizontalSidebar v-if="customizer.setHorizontalLayout" />
@@ -50,7 +52,7 @@ const shouldBoxLayout = computed(() => {
                         <RouterView />
 
                         <!-- Footer Start -->
-                        <v-footer class="mt-10" color="grey-lighten-4" padless>
+                        <v-footer class="mt-10 app-footer" color="transparent" padless>
                             <v-container class="text-center py-4">
                                 <span class="text-caption">&copy; 2025 Your Company Name. All rights reserved.</span>
                             </v-container>
@@ -58,6 +60,7 @@ const shouldBoxLayout = computed(() => {
                         <!-- Footer End -->
 
                         <v-btn
+                            v-if="!lgAndUp"
                             class="customizer-btn"
                             size="large"
                             icon
@@ -89,7 +92,7 @@ const shouldBoxLayout = computed(() => {
             <v-navigation-drawer app temporary elevation="10" location="right" v-model="customizer.Customizer_drawer" width="320">
                 <Customizer />
             </v-navigation-drawer>
-            <VerticalHeaderVue v-if="!customizer.setHorizontalLayout" />
+            <VerticalHeaderVue v-if="!customizer.setHorizontalLayout && !lgAndUp" />
             <VerticalSidebarVue v-if="!customizer.setHorizontalLayout" />
             <HorizontalHeader v-if="customizer.setHorizontalLayout" />
             <HorizontalSidebar v-if="customizer.setHorizontalLayout" />
@@ -105,7 +108,7 @@ const shouldBoxLayout = computed(() => {
                         <RouterView />
 
                         <!-- Footer Start -->
-                        <v-footer class="mt-10" color="grey-lighten-4" padless>
+                        <v-footer class="mt-10 app-footer" color="transparent" padless>
                             <v-container class="text-center py-4">
                                 <span class="text-caption">
                                     Powered by <a href="https://agilecraft.co.ke" target="_blank" rel="noopener">AgileCraft Technologies</a> © 2015 - {{ new Date().getFullYear() }}.
@@ -115,6 +118,7 @@ const shouldBoxLayout = computed(() => {
                         <!-- Footer End -->
 
                         <v-btn
+                            v-if="!lgAndUp"
                             class="customizer-btn"
                             size="large"
                             icon
@@ -134,7 +138,20 @@ const shouldBoxLayout = computed(() => {
 
 <style scoped>
 .dashboard-page-wrapper {
-    padding-left: 14px !important;
-    padding-right: 14px !important;
+    padding: 32px 40px 40px !important;
+}
+
+.app-footer {
+    color: #8c88a6;
+}
+
+.app-footer a {
+    color: #4a42a8;
+}
+
+@media (max-width: 960px) {
+    .dashboard-page-wrapper {
+        padding: 24px 20px 40px !important;
+    }
 }
 </style>

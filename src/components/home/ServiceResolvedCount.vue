@@ -52,7 +52,7 @@ const chartSeries = computed(() => [
 
 const chartOptions = computed(() => {
   return {
-    colors: ["#1293bb"],
+    colors: ["#ffd0c8"],
     grid: {
       show: false,
       padding: {
@@ -74,7 +74,7 @@ const chartOptions = computed(() => {
     stroke: {
       curve: "smooth",
       width: 3,
-      colors: "#66b7d5",
+      colors: "#ffe4de",
     },
     tooltip: {
       theme: "dark",
@@ -91,9 +91,9 @@ onMounted(() => {
     <VCard elevation="0" class="overflow-hidden stat-card stat-card--resolved">
         <v-card-text>
             <div class="d-flex align-center">
-                <v-icon size="28" class="stat-icon">mdi-chart-donut</v-icon>
+                <v-icon size="22" class="stat-icon">mdi-check-circle-outline</v-icon>
                 <div class="mx-4">
-                    <h3 class="text-h6 font-weight-bold">Total resolved service requests in the month</h3>
+                    <h3 class="text-h6 font-weight-bold">Resolved</h3>
                     <div class="text-body-2 stat-month">{{ currentMonthLabel }}</div>
                 </div>
             </div>
@@ -114,34 +114,39 @@ onMounted(() => {
 
 <style scoped>
 .stat-card {
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.1);
+    border-radius: 16px;
+    border: 1px solid #ece7f4;
+    box-shadow: 0 8px 20px rgba(44, 38, 104, 0.05);
 }
 
 .stat-card--resolved {
-    background: #ffffff;
-    color: #0f172a;
-    border: 1px solid #e3ecf9;
+    background: linear-gradient(155deg, #6d2a3a 0%, #3d1824 100%);
+    color: #ffffff;
+    border: 0;
+}
+
+.stat-card--resolved h3,
+.stat-card--resolved .stat-month,
+.stat-card--resolved .stat-value {
+    color: #ffffff;
 }
 
 .stat-icon {
     opacity: 1;
-    color: #1293bb;
-    background: #e8f8fd;
-    border: 1px solid #c9edf8;
-    border-radius: 50%;
-    padding: 6px;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 10px;
+    padding: 8px;
 }
 
 .stat-month {
-    color: #667085;
+    color: rgba(255, 255, 255, 0.75);
     font-size: 12px;
 }
 
 .stat-value {
-    color: #0f172a;
-    letter-spacing: 0.02em;
-    font-size: 1.35rem;
+    color: #ffffff;
+    letter-spacing: -0.03em;
+    font-size: 2rem;
 }
 </style>

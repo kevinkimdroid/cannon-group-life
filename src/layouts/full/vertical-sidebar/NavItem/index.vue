@@ -2,10 +2,12 @@
 import Icon from '../Icon.vue';
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
+import { useCustomizerStore } from '@/stores/customizer'
 
 const props = defineProps({ item: Object, level: Number });
 
 const route = useRoute();
+const customizer = useCustomizerStore();
 
 const isActive = computed(() => {
     if (!props.item?.to) return false;
@@ -17,6 +19,12 @@ const isActive = computed(() => {
 
     // Default behavior for other items
     const basePath = props.item.to.startsWith('/') ? props.item.to : `/${props.item.to}`;
+    if (basePath === '/quotations') {
+        const separateAreas = ['/quotations/enquiry', '/quotations/statuses'];
+        if (separateAreas.some((area) => route.path === area || route.path.startsWith(`${area}/`))) {
+            return false;
+        }
+    }
     return route.path === basePath || route.path.startsWith(`${basePath}/`);
 });
 </script>
@@ -26,8 +34,9 @@ const isActive = computed(() => {
     <v-list-item
         :to="item.type === 'external' ? '' : item.to"
         :href="item.type === 'external' ? item.to : ''"
-        rounded
-        class="mb-1"
+        rounded="lg"
+        class="nav-row"
+        :ripple="false"
         :disabled="item.disabled"
         :target="item.type === 'external' ? '_blank' : ''"
         v-scroll-to="{ el: '#top' }"
@@ -35,9 +44,12 @@ const isActive = computed(() => {
     >
         <!---If icon-->
         <template v-slot:prepend>
-            <Icon :item="item.icon" :level="level" />
+            <span class="nav-icon">
+                <Icon :item="item.icon" :level="level" />
+            </span>
         </template>
         <v-list-item-title>{{ item.title }}</v-list-item-title>
+        <v-tooltip v-if="!level" activator="parent" location="end" :disabled="!customizer.mini_sidebar">{{ item.title }}</v-tooltip>
         <!---If Caption-->
         <v-list-item-subtitle v-if="item.subCaption" class="text-caption mt-n1 hide-menu">
             {{ item.subCaption }}

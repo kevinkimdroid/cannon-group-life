@@ -1,7 +1,11 @@
 .v-app-bar {
-    background: #ffffff !important;
-    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.08) !important;
-    border-bottom: 1px solid #e7e4f0;
+    background: #f9f8fc !important;
+    box-shadow: none !important;
+    border-bottom: 1px solid #e2dfee;
+
+    &::after {
+        content: none;
+    }
 
     .v-toolbar__content {
         padding: 0 16px;

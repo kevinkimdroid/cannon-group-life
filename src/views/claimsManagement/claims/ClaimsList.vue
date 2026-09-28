@@ -21,7 +21,7 @@ onMounted(() => {
 const product = computed(() => productStore.selectedProduct);
 const policies = computed(() => policiesStore.policies ?? []);
 
-const page = ref({ title: "Claims Management" });
+const page = ref({ title: "Claims Booking" });
 
 /* 🔥 FIX: breadcrumbs must also be computed */
 const breadcrumbs = computed(() => [

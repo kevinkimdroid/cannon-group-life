@@ -1,3 +1,13 @@
+import { underwritingModules } from '@/constants/underwritingModules';
+import { claimsModules } from '@/constants/claimsModules';
+
+const underwritingPages = import.meta.glob('../views/underwriting/*.vue');
+
+function underwritingPage(name: string) {
+    const match = Object.entries(underwritingPages).find(([file]) => file.endsWith(`/${name}.vue`));
+    return match?.[1];
+}
+
 const MainRoutes = {
     path: '/main',
     meta: {
@@ -79,6 +89,16 @@ const MainRoutes = {
             component: () => import('@/views/quotations/quotes/QuotesList.vue'),
         },
         {
+            name: 'QuotationEnquiry',
+            path: '/quotations/enquiry',
+            component: () => import('@/views/quotations/enquiry/QuotationEnquiry.vue'),
+        },
+        {
+            name: 'QuoteStatuses',
+            path: '/quotations/statuses',
+            component: () => import('@/views/quotations/statuses/QuoteStatuses.vue'),
+        },
+        {
             name: 'CaptureProposal',
             path: '/quotations/capture',
             component: () => import('@/views/policyAdministration/policies/capture/PolicyCapture.vue'),
@@ -132,6 +152,36 @@ const MainRoutes = {
             name: 'paymentsAdministration',
             path: '/paymentsAdministration',
             component: () => import('@/views/paymentsAdministration/Index.vue'),
+        },
+        ...claimsModules
+            .filter((module) => module.to !== '/claimsManagement')
+            .map((module) => ({
+                name: module.name,
+                path: module.to,
+                component: () => import('@/views/underwriting/Module.vue'),
+                meta: {
+                    requiresAuth: true,
+                    title: module.title,
+                    summary: module.summary
+                }
+            })),
+        ...underwritingModules
+            .filter((module) => !module.usesExistingPage)
+            .map((module) => ({
+            name: module.name,
+            path: module.to,
+            component: underwritingPage(module.name),
+            meta: {
+                requiresAuth: true,
+                title: module.title,
+                summary: module.summary
+            }
+        })),
+        {
+            name: 'NewBusinessClient',
+            path: '/underwriting/new-business-client',
+            component: () => import('@/views/underwriting/NewBusinessClient.vue'),
+            meta: { requiresAuth: true }
         },
         {
             name: 'CommissionStatements',
@@ -232,6 +282,16 @@ const MainRoutes = {
             name: 'Notifications',
             path: '/notifications',
             component: () => import('@/views/notifications/Notification.vue')
+        },
+        {
+            name: 'OperationalReports',
+            path: '/reporting',
+            component: () => import('@/views/underwriting/Module.vue'),
+            meta: {
+                requiresAuth: true,
+                title: 'Operational Reports',
+                summary: 'Commission, premium and claims reports for Cannon Group Life and Pension.'
+            }
         },       
     ]
 };

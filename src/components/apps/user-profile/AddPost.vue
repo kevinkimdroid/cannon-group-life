@@ -23,7 +23,7 @@ function sendToWhatsApp() {
     <v-card variant="outlined" class="bg-surface support-card">
         <v-card-item>
             <p class="section-kicker mb-1">Support Desk</p>
-            <h4 class="text-h5 mb-2 section-title">Contact Cannon Life</h4>
+            <h4 class="text-h5 mb-2 section-title">Contact Cannon Group Life and Pension</h4>
             <p class="section-subtitle mb-5">Use this channel to request support, report issues, or ask for profile assistance.</p>
             <v-textarea v-model="message" variant="outlined" color="primary" placeholder="Describe your concern in detail..." rows="7" class="support-textarea"></v-textarea>
             <div class="d-flex align-center flex-wrap gap-2">

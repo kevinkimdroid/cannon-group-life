@@ -5,7 +5,7 @@ import logo from '@/assets/images/logos/cannon-logo.png';
 <template>
     <div class="logo">
         <RouterLink to="/">
-            <img :src="logo" alt="Cannon Life" />
+            <img :src="logo" alt="Cannon Group Life and Pension" />
         </RouterLink>
     </div>
 </template>

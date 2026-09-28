@@ -139,8 +139,8 @@ onMounted(() => {
 .overview-card {
   border-radius: 16px;
   border: 1px solid #e3eaf3;
-  background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
-  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+  background: linear-gradient(180deg, #fffdfb 0%, #f7f1ea 100%);
+  box-shadow: 0 12px 26px rgba(44, 38, 104, 0.08);
 }
 
 .overview-subtitle {

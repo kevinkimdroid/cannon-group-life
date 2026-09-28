@@ -10,7 +10,7 @@ import cannonLogo from '@/assets/images/logos/cannon-logo.png';
             <div class="agile-visual-shade"></div>
             <div class="agile-visual-copy">
                 <p class="agile-kicker">Account recovery</p>
-                <h2>Get back into Cannon Life.</h2>
+                <h2>Cannon Group Life and Pension</h2>
                 <ul>
                     <li>Enter the username on your staff account</li>
                     <li>We send a reset link to your email</li>
@@ -24,7 +24,7 @@ import cannonLogo from '@/assets/images/logos/cannon-logo.png';
             <span class="orb orb-orange"></span>
             <div class="agile-card">
                 <div class="brand-stripe"></div>
-                <img :src="cannonLogo" alt="Cannon Life" class="agile-logo" />
+                <img :src="cannonLogo" alt="Cannon Group Life and Pension" class="agile-logo" />
                 <h1 class="agile-title">Forgot password?</h1>
                 <p class="agile-subtitle">Enter your username and we will send a reset link.</p>
                 <ResetPassword />

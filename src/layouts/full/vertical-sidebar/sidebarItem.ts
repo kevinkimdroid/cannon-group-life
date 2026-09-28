@@ -9,8 +9,18 @@ import {
     UsersIcon,
     CreditCardIcon,
     SettingsIcon,
-    DatabaseIcon
+    DatabaseIcon,
+    RefreshIcon,
+    ReceiptIcon,
+    HeartIcon,
+    CashIcon,
+    MailIcon,
+    SearchIcon,
+    ReportMoneyIcon,
+    ShieldCheckIcon
 } from 'vue-tabler-icons';
+import { underwritingModules } from '@/constants/underwritingModules';
+import { claimsModules } from '@/constants/claimsModules';
 
 export interface menu {
     header?: string;
@@ -40,94 +50,147 @@ type RoleModuleInput = {
     [key: string]: unknown;
 };
 
+const underwritingIcons = [
+    FilePencilIcon,
+    FilesIcon,
+    ReceiptIcon,
+    CreditCardIcon,
+    HeartIcon,
+    CashIcon,
+    RefreshIcon,
+    FileDotsIcon,
+    UsersGroupIcon,
+    ReportMoneyIcon,
+    MailIcon,
+    CreditCardIcon,
+    SearchIcon,
+    DatabaseIcon
+];
+
+const claimsIcons = [FileAlertIcon, FilePencilIcon, SearchIcon, ShieldCheckIcon, ReceiptIcon, UsersGroupIcon, CashIcon];
+
+function claimsMenuItems(): menu[] {
+    const items: menu[] = [];
+    let lastCategory = '';
+
+    claimsModules.forEach((module, index) => {
+        if (module.category !== lastCategory) {
+            items.push({ header: module.category });
+            lastCategory = module.category;
+        }
+        items.push({
+            title: module.title,
+            icon: claimsIcons[index] || FileAlertIcon,
+            to: module.to,
+            sysAreaModule: '',
+            sysAreaName: ''
+        });
+    });
+
+    return items;
+}
+
+function underwritingMenuItems(): menu[] {
+    const items = underwritingModules.map((module, index) => ({
+        title: module.title,
+        icon: underwritingIcons[index] || FileDotsIcon,
+        to: module.to,
+        sysAreaModule: '',
+        sysAreaName: ''
+    }));
+
+    return items;
+}
+
 export const sidebarItem: menu[] = [
-    {
-        header: 'Main'
-    },
+    { header: 'Workspace' },
     {
         title: 'Dashboard',
         icon: HomeIcon,
         to: '/dashboard',
         sysAreaModule: '',
         sysAreaName: ''
-
     },
     {
-        header: 'Underwriting'
+        title: 'Ticketing',
+        icon: MailIcon,
+        sysAreaModule: '',
+        sysAreaName: '',
+        children: [
+            { title: 'Service Requests', icon: FilePencilIcon, to: '/agents/serviceRequest' }
+        ]
     },
+    { header: 'Business' },
     {
         title: 'Quotations',
         icon: FileDotsIcon,
-        to: '/quotations',
         sysAreaModule: '',
-        sysAreaName: ''
-    },
-    {
-        title: 'Policies',
-        icon: FilesIcon,
-        to: '/policyAdministration',
-        sysAreaModule: '',
-        sysAreaName: ''
-    },
-    {
-        title: 'Payments Administration',
-        icon: CreditCardIcon,
-        to: '/paymentsAdministration',
-        sysAreaModule: '',
-        sysAreaName: ''
-    },
-    {
-        header: 'Claims'
-    },
-    {
-        title: 'Claims Management',
-        icon: FileAlertIcon,
-        to: '/claimsManagement',
-        sysAreaModule: '',
-        sysAreaName: ''
-    },
-    {
-        header: 'Support'
-    },
-    {
-        title: 'Service Request',
-        icon: FilePencilIcon,
-        to: '/agents/serviceRequest',
-        sysAreaModule: '',
-        sysAreaName: ''
-    },
-    {
-        title: 'Configurations',
-        icon: SettingsIcon,
-        to: '/userAdministration/referrals/referralsList',
-        sysAreaModule: 'CONFIGURATIONS',
-        sysAreaName: 'USER ADMINISTRATION',
+        sysAreaName: '',
         children: [
             {
-                title: 'Organizations',
-                icon: UsersGroupIcon,
-                to: '/configurations/organizations'
+                title: 'Quotation Processing',
+                icon: FilePencilIcon,
+                to: '/quotations'
             },
             {
-                title: 'Products',
-                icon: DatabaseIcon,
-                to: '/configurations/products'
+                title: 'Quotation Enquiry',
+                icon: SearchIcon,
+                to: '/quotations/enquiry'
             },
             {
-                title: 'System Users',
-                icon: UsersIcon,
-                to: '/configurations/systemUsers'
-            },
-            {
-                title: 'System Roles',
-                icon: UserPinIcon,
-                to: '/configurations/systemRoles'
-            },
-            {
-                title: 'System Modules',
-                icon: DatabaseIcon,
-                to: '/configurations/systemModules'
+                title: 'Manage Quote Statuses',
+                icon: SettingsIcon,
+                to: '/quotations/statuses'
             }
+        ]
+    },
+    {
+        title: 'Underwriting',
+        icon: FilesIcon,
+        sysAreaModule: '',
+        sysAreaName: '',
+        children: underwritingMenuItems()
+    },
+    {
+        title: 'Claims',
+        icon: FileAlertIcon,
+        sysAreaModule: '',
+        sysAreaName: '',
+        children: claimsMenuItems()
+    },
+    {
+        title: 'Accounts',
+        icon: ReportMoneyIcon,
+        sysAreaModule: '',
+        sysAreaName: '',
+        children: [
+            { title: 'Payments Administration', icon: CreditCardIcon, to: '/paymentsAdministration' },
+            { title: 'Commissions', icon: CashIcon, to: '/agents/commissions' },
+            { title: 'Commission Statements', icon: ReceiptIcon, to: '/agents/commissionStatements' }
+        ]
+    },
+    { header: 'Admin' },
+    {
+        title: 'Setups',
+        icon: SettingsIcon,
+        sysAreaModule: '',
+        sysAreaName: '',
+        children: [
+            { title: 'Organizations', icon: UsersGroupIcon, to: '/configurations/organizations' },
+            { title: 'Products', icon: DatabaseIcon, to: '/configurations/products' },
+            { title: 'System Users', icon: UsersIcon, to: '/configurations/systemUsers' },
+            { title: 'System Roles', icon: UserPinIcon, to: '/configurations/systemRoles' },
+            { title: 'System Modules', icon: DatabaseIcon, to: '/configurations/systemModules' }
+        ]
+    },
+    {
+        title: 'Reporting',
+        icon: FilesIcon,
+        sysAreaModule: '',
+        sysAreaName: '',
+        children: [
+            { title: 'Commission Statements', icon: ReceiptIcon, to: '/agents/commissionStatements' },
+            { title: 'Operational Reports', icon: ReportMoneyIcon, to: '/reporting' }
         ]
     }
 ];
