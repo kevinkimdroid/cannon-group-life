@@ -7,10 +7,18 @@ import { useAuthStore } from '@/stores/auth';
 
 interface clientType {
     clients: client[];
+    clientsLoading: boolean;
+    clientsError: string;
     selectedClient: client[];
     saveIndClient: indClient[];
     saveCorClient: corClient[];
     agentClientStats: quoteStats[];
+}
+
+function clientList(payload: any): client[] {
+    const body = payload?.data ?? payload;
+    const list = Array.isArray(body) ? body : Array.isArray(body?.data) ? body.data : [];
+    return list.filter(Boolean);
 }
 
 const authStore = useAuthStore();
@@ -22,6 +30,8 @@ export const useClientStore = defineStore({
 
     state: (): clientType => ({
         clients: [],
+        clientsLoading: false,
+        clientsError: '',
         selectedClient: [],
         saveIndClient: [],
         saveCorClient: [],
@@ -39,23 +49,31 @@ export const useClientStore = defineStore({
     actions: {
         // Fetch Clients from action
         async fetchAllClients(clientStage: String) {
+            this.clientsLoading = true;
+            this.clientsError = '';
             try {
                 const data = await axios.get(`${baseUrl}/findAllClients?clientStage=${clientStage}`);
-                this.clients = data.data.data;
+                this.clients = clientList(data);
             } catch (error) {
-                // alert(error);
                 console.log(error);
+                this.clientsError = 'Clients could not be loaded.';
                 throw error;
+            } finally {
+                this.clientsLoading = false;
             }
         },
         async fetchAgentClients(agentCode: String) {
+            this.clientsLoading = true;
+            this.clientsError = '';
             try {
                 const data = await axios.get(`${baseUrl}/findAgentClients?agentCode=${agentCode}`);
-                this.clients = data.data.data;
+                this.clients = clientList(data);
             } catch (error) {
-                // alert(error);
                 console.log(error);
+                this.clientsError = 'Clients could not be loaded.';
                 throw error;
+            } finally {
+                this.clientsLoading = false;
             }
         },
         async searchClient(clientName: string, clientTel: string, clientID: string) {
@@ -74,7 +92,7 @@ export const useClientStore = defineStore({
 
                 const query = params.toString() ? `?${params.toString()}` : '';
                 const data = await axios.get(`${baseUrl}/searchClients${query}`);
-                this.clients = data.data.data;
+                this.clients = clientList(data);
             } catch (error) {
                 // alert(error);
                 console.log(error);
@@ -84,11 +102,15 @@ export const useClientStore = defineStore({
         async fetchTQClientDetails(clientCode: String) {
             try {
                 const data = await axios.get(`${baseUrl}/findTQClientDetails?clientCode=${clientCode}`);
-                this.selectedClient = data.data.data;
+                const body = data?.data?.data ?? data?.data;
+                const client = body && typeof body === 'object' && !Array.isArray(body)
+                    ? (body.clientCode || body.clientName ? body : body.data)
+                    : null;
+                if (client && typeof client === 'object' && !Array.isArray(client)) {
+                    this.selectedClient = client;
+                }
             } catch (error) {
-                // alert(error);
                 console.log(error);
-                throw error;
             }
         },
         async fetchAgentClientStats(agentCode: string) {

@@ -2,6 +2,7 @@ import { defineStore } from 'pinia';
 // project imports
 import axios from '@/utils/axios';
 import type { product, productTerm, productOption, productBenefitScheme, productPayout } from '@/types/products/Product.ts';
+import { mergeProductCatalog } from '@/stores/products/productCatalog';
 
 interface productType {
     products: product[];
@@ -14,11 +15,19 @@ interface productType {
 
 const baseUrl = `${import.meta.env.VITE_API_URL}/products`;
 
+function productList(result: PromiseSettledResult<{ data?: { data?: product[] } | product[] }>) {
+    if (result.status !== 'fulfilled') return [];
+    const body = result.value?.data;
+    if (Array.isArray(body)) return body;
+    if (Array.isArray(body?.data)) return body.data;
+    return [];
+}
+
 export const useProductsStore = defineStore({
     id: 'product',
 
     state: (): productType => ({
-        products: [],
+        products: mergeProductCatalog([], []),
         selectedProduct: [],
         selectedProductTerms: [],
         selectedProductBenefits: [],
@@ -34,14 +43,20 @@ export const useProductsStore = defineStore({
     actions: {
         // Fetch Quotes from action
         async fetchAllProducts() {
-            try {
-                const data = await axios.get(`${baseUrl}/findPensAnnProducts`);
-                this.products = data.data.data;
-            } catch (error) {
-                // alert(error);
-                console.log(error);
-                throw error;
+            if (!this.products.length) {
+                this.products = mergeProductCatalog([], []);
             }
+
+            const [pensResult, allResult] = await Promise.allSettled([
+                axios.get(`${baseUrl}/findPensAnnProducts`),
+                axios.get(`${baseUrl}/findAllProducts`)
+            ]);
+
+            const pens = productList(pensResult);
+            const all = productList(allResult);
+            if (!pens.length && !all.length) return;
+
+            this.products = mergeProductCatalog(pens, all);
         },
         async fetchProductDetails(productCode: string) {
             try {

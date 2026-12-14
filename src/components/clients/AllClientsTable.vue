@@ -14,7 +14,7 @@ const route = useRoute();
 const store = useClientStore();
 const authStore = useAuthStore();
 
-const userModules = ref(authStore.user?.user.roles[0].roleModules);
+const userModules = ref(authStore.user?.user?.roles?.[0]?.roleModules ?? []);
 
 const canConvertToProposal = computed(() =>
   hasAccessToArea(userModules.value, 'QUOTATIONS')
@@ -98,7 +98,7 @@ function closeDialogSuccess(){
                         <v-icon class="mr-2">mdi-account-multiple-plus</v-icon>New Client
                     </v-btn> -->
                 </v-card-title>
-                <v-data-table items-per-page="10" :headers="clientHeaders" :items="getClients" v-model:search="filtrable"
+                <v-data-table items-per-page="10" :headers="clientHeaders" :items="getClients" :loading="store.clientsLoading" v-model:search="filtrable"
                     density="compact"
     class="border rounded-md" @click:row="selectedClient">
                     <template v-slot:item.clientIDImage="{ item }">

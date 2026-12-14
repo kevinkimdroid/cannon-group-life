@@ -3,6 +3,7 @@ import { defineStore } from 'pinia';
 import axios from '@/utils/axios';
 import type { claim, claimDetails, claimType, claimPayable } from '@/types/claims/Claim';
 import { useAuthStore } from '@/stores/auth';
+import { useTicketStore } from '@/stores/tickets/Ticket';
 import type { quoteStats } from '@/types/quotes/Quote';
 
 interface claimsType {
@@ -105,8 +106,20 @@ export const useClaimsStore = defineStore({
             try {
                 const response = await axios.post(`${baseUrl}/createNewClaim`, claimData);
                 this.selectedClaim = response.data.data;
+                const created = response.data.data;
+                const reference = String(created?.claimNo || created?.claimCode || claimData?.claimCode || '');
+                useTicketStore().openTransactionTickets({
+                    transactionKey: `CLM-${reference || Date.now()}`,
+                    client: claimData?.clientName || claimData?.claimantName || '',
+                    referenceNo: reference,
+                    customerRefNo: String(claimData?.policyNo || claimData?.policyCode || reference),
+                    remarks: claimData?.claimTypeDesc || claimData?.claimNarration || 'Claim lodged',
+                    tickets: [
+                        { sysModule: 'Medicals', ticketName: 'Process Medicals', route: '/claimsManagement' }
+                    ]
+                });
 
-                return response.data.data;
+                return created;
             } catch (error) {
                 //alert(error);
                 console.log(error);

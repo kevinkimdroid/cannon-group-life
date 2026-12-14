@@ -17,10 +17,20 @@ import {
     MailIcon,
     SearchIcon,
     ReportMoneyIcon,
-    ShieldCheckIcon
+    ShieldCheckIcon,
+    InboxIcon,
+    PackageIcon,
+    BuildingIcon,
+    StethoscopeIcon,
+    AlertTriangleIcon,
+    ShareIcon,
+    RouteIcon,
+    UserSearchIcon
 } from 'vue-tabler-icons';
 import { underwritingModules } from '@/constants/underwritingModules';
 import { claimsModules } from '@/constants/claimsModules';
+import { accountsModules } from '@/constants/accountsModules';
+import { reportingModules } from '@/constants/reportingModules';
 
 export interface menu {
     header?: string;
@@ -112,15 +122,24 @@ export const sidebarItem: menu[] = [
         sysAreaName: ''
     },
     {
-        title: 'Ticketing',
-        icon: MailIcon,
+        title: 'Group Life',
+        icon: RouteIcon,
         sysAreaModule: '',
         sysAreaName: '',
+        // In the order a scheme comes to life (Group Life front-end guide).
         children: [
-            { title: 'Service Requests', icon: FilePencilIcon, to: '/agents/serviceRequest' }
+            { title: 'Process overview', icon: RouteIcon, to: '/grouplife' },
+            { title: 'Approvals inbox', icon: InboxIcon, to: '/grouplife/approvals' },
+            { title: 'Products', icon: PackageIcon, to: '/grouplife/products' },
+            { title: 'Policyholders', icon: BuildingIcon, to: '/grouplife/policyholders' },
+            { title: 'Schemes', icon: FilesIcon, to: '/grouplife/schemes' },
+            { title: 'Person lookup', icon: UserSearchIcon, to: '/grouplife/person-lookup' },
+            { title: 'Underwriting set-up', icon: StethoscopeIcon, to: '/grouplife/underwriting/setup' },
+            { title: 'Arrears', icon: AlertTriangleIcon, to: '/grouplife/arrears' },
+            { title: 'Coinsurers', icon: ShareIcon, to: '/grouplife/coinsurers' },
+            { title: 'Claims queue', icon: FileAlertIcon, to: '/grouplife/claims' }
         ]
     },
-    { header: 'Business' },
     {
         title: 'Quotations',
         icon: FileDotsIcon,
@@ -163,35 +182,43 @@ export const sidebarItem: menu[] = [
         icon: ReportMoneyIcon,
         sysAreaModule: '',
         sysAreaName: '',
-        children: [
-            { title: 'Payments Administration', icon: CreditCardIcon, to: '/paymentsAdministration' },
-            { title: 'Commissions', icon: CashIcon, to: '/agents/commissions' },
-            { title: 'Commission Statements', icon: ReceiptIcon, to: '/agents/commissionStatements' }
-        ]
+        children: accountsModules.map((module) => ({
+            title: module.title,
+            icon: ReportMoneyIcon,
+            to: module.to,
+            sysAreaModule: '',
+            sysAreaName: ''
+        }))
     },
-    { header: 'Admin' },
     {
-        title: 'Setups',
-        icon: SettingsIcon,
+        title: 'Ticketing',
+        icon: MailIcon,
         sysAreaModule: '',
         sysAreaName: '',
         children: [
-            { title: 'Organizations', icon: UsersGroupIcon, to: '/configurations/organizations' },
-            { title: 'Products', icon: DatabaseIcon, to: '/configurations/products' },
-            { title: 'System Users', icon: UsersIcon, to: '/configurations/systemUsers' },
-            { title: 'System Roles', icon: UserPinIcon, to: '/configurations/systemRoles' },
-            { title: 'System Modules', icon: DatabaseIcon, to: '/configurations/systemModules' }
+            { title: 'Pending Tickets', icon: FilePencilIcon, to: '/work-queue' },
+            { title: 'Ticket Management', icon: FilePencilIcon, to: '/ticketing/management' }
         ]
+    },
+    {
+        title: 'Setups',
+        icon: SettingsIcon,
+        to: '/configurations/setups',
+        sysAreaModule: '',
+        sysAreaName: ''
     },
     {
         title: 'Reporting',
         icon: FilesIcon,
         sysAreaModule: '',
         sysAreaName: '',
-        children: [
-            { title: 'Commission Statements', icon: ReceiptIcon, to: '/agents/commissionStatements' },
-            { title: 'Operational Reports', icon: ReportMoneyIcon, to: '/reporting' }
-        ]
+        children: reportingModules.map((module) => ({
+            title: module.title,
+            icon: ReportMoneyIcon,
+            to: module.to,
+            sysAreaModule: '',
+            sysAreaName: ''
+        }))
     }
 ];
 

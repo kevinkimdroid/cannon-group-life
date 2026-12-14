@@ -9,8 +9,24 @@ const authStore = useAuthStore();
 
 interface agentType {
     agents: agent[];
+    agentsLoading: boolean;
+    agentsError: string;
     selectedAgent: agent[];
     agentAgentStats: quoteStats[];
+}
+
+function agentList(payload: any): agent[] {
+    const body = payload?.data ?? payload;
+    const list = Array.isArray(body) ? body : Array.isArray(body?.data) ? body.data : [];
+    return list.filter(Boolean);
+}
+
+function bearerHeader() {
+    const token = authStore.user?.token;
+    if (typeof token === 'string' && token.split('.').length === 3) {
+        return { Authorization: `Bearer ${token}` };
+    }
+    return {};
 }
 
 const baseUrl = `${import.meta.env.VITE_API_URL}/login`;
@@ -21,6 +37,8 @@ export const useAgentStore = defineStore({
 
     state: (): agentType => ({
         agents: [],
+        agentsLoading: false,
+        agentsError: '',
         selectedAgent: [],
         agentAgentStats: [],
     }),
@@ -36,19 +54,24 @@ export const useAgentStore = defineStore({
     actions: {
         // Fetch Agents from action
         async fetchAllAgents(agentStage: String) {
+            this.agentsLoading = true;
+            this.agentsError = '';
+            const url = `${baseUrl}/findAllAgents${agentStage ? `?agentStage=${agentStage}` : ''}`;
             try {
-                const data = await axios.get(`${baseUrl}/findAllAgents`, {
-                    headers: {
-                      Authorization: `Bearer ${authStore.user.token}`,
-                    },
-                });
-
-                const agents = data.data?.data ?? data.data;
-                this.agents = Array.isArray(agents) ? agents : [];
+                let data;
+                try {
+                    data = await axios.get(url, { headers: bearerHeader() });
+                } catch (error) {
+                    // A stale token makes the server reject the call before it returns agents.
+                    data = await axios.get(url);
+                }
+                this.agents = agentList(data);
             } catch (error) {
-                // alert(error);
                 console.log(error);
+                this.agentsError = 'Agents could not be loaded.';
                 throw error;
+            } finally {
+                this.agentsLoading = false;
             }
         },
         async fetchAgentDetails(agentCode: String) {

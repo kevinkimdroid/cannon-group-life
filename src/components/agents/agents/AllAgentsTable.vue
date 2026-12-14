@@ -89,7 +89,7 @@ function closeDialogSuccess(){
                         <v-icon class="mr-2">mdi-account-multiple-plus</v-icon>New Agent
                     </v-btn> -->
                 </v-card-title>
-                <v-data-table items-per-page="10" :headers="agentHeaders" :items="getAgents" v-model:search="filtrable"
+                <v-data-table items-per-page="10" :headers="agentHeaders" :items="getAgents" :loading="store.agentsLoading" v-model:search="filtrable"
                     density="compact"
     class="border rounded-md" @click:row="selectedAgent">
                     <template v-slot:item.agentIDImage="{ item }">

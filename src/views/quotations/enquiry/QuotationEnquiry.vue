@@ -1,16 +1,17 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { useStore } from 'vuex';
 import { useProductsStore } from '@/stores/products/Product';
 import { useClientStore } from '@/stores/clients/Client';
 import { useAgentStore } from '@/stores/agents/Agent';
-import { useOrganizationsStore } from '@/stores/organizations/Organization';
+import { useBranchStore } from '@/stores/setups/Branch';
 import { useQuotesStore } from '@/stores/quotes/Quote';
+import { mergeProductCatalog } from '@/stores/products/productCatalog';
 import type { product } from '@/types/products/Product';
 import type { client } from '@/types/clients/Client';
 import type { agent } from '@/types/agents/Agent';
-import type { organization } from '@/types/organizations/Organization';
+import type { branch } from '@/types/setups/Branch';
 
 type QuoteRow = {
     quoteCode?: string;
@@ -24,28 +25,34 @@ type QuoteRow = {
     quotePremium?: string;
 };
 
+type MenuName = 'product' | 'client' | 'agent' | 'branch' | 'status';
+
 const router = useRouter();
 const storeVuex = useStore();
 const productStore = useProductsStore();
 const clientStore = useClientStore();
 const agentStore = useAgentStore();
-const organizationStore = useOrganizationsStore();
+const branchStore = useBranchStore();
 const quoteStore = useQuotesStore();
 
 const product = ref<product | null>(null);
 const client = ref<client | null>(null);
 const agent = ref<agent | null>(null);
-const branch = ref<organization | null>(null);
-const status = ref<string | null>(null);
+const branch = ref<branch | null>(null);
+const status = ref('');
 const dateFrom = ref('');
 const dateTo = ref('');
 const searched = ref(false);
 const results = ref<QuoteRow[]>([]);
+const openMenu = ref<MenuName | ''>('');
+const menuQuery = ref('');
+const clientInput = ref<HTMLInputElement | null>(null);
+const agentInput = ref<HTMLInputElement | null>(null);
 
-const products = computed(() => productStore.products || []);
-const clients = computed(() => clientStore.clients || []);
-const agents = computed(() => agentStore.agents || []);
-const branches = computed(() => organizationStore.organizations || []);
+const products = computed(() => mergeProductCatalog(productStore.products || [], []));
+const clients = computed(() => (Array.isArray(clientStore.clients) ? clientStore.clients : []));
+const agents = computed(() => (Array.isArray(agentStore.agents) ? agentStore.agents : []));
+const branches = computed(() => [...branchStore.branches].sort((a, b) => a.shtDesc.localeCompare(b.shtDesc)));
 const statuses = computed(() => {
     const names = new Set<string>();
     (quoteStore.quotes as QuoteRow[] | undefined)?.forEach((quote) => {
@@ -55,13 +62,22 @@ const statuses = computed(() => {
     return [...names].sort();
 });
 
-function clientLabel(item: client) {
+function clientLabel(item?: client | null) {
+    if (!item) return '';
     return [item.clientOtherNames, item.clientName].filter(Boolean).join(' ').trim() || item.clientCode;
 }
 
-function agentLabel(item: agent) {
+function agentLabel(item?: agent | null) {
+    if (!item) return '';
     return [item.agentOtherNames, item.agentName].filter(Boolean).join(' ').trim() || item.agentCode;
 }
+
+const query = computed(() => menuQuery.value.trim().toLowerCase());
+const menuProducts = computed(() => products.value.filter((item) => !query.value || [item.productShtDesc, item.productDesc].join(' ').toLowerCase().includes(query.value)).slice(0, 40));
+const menuClients = computed(() => clients.value.filter((item) => !query.value || [clientLabel(item), item.clientCode].join(' ').toLowerCase().includes(query.value)).slice(0, 40));
+const menuAgents = computed(() => agents.value.filter((item) => !query.value || [agentLabel(item), item.agentCode].join(' ').toLowerCase().includes(query.value)).slice(0, 40));
+const menuBranches = computed(() => branches.value.filter((item) => !query.value || [item.shtDesc, item.name].join(' ').toLowerCase().includes(query.value)));
+const menuStatuses = computed(() => statuses.value.filter((item) => !query.value || item.toLowerCase().includes(query.value)));
 
 function parseDate(value?: string) {
     if (!value) return null;
@@ -84,12 +100,36 @@ function dayStamp(value: Date) {
     return new Date(value.getFullYear(), value.getMonth(), value.getDate()).getTime();
 }
 
+async function toggle(name: MenuName) {
+    if (openMenu.value === name) {
+        openMenu.value = '';
+        return;
+    }
+    menuQuery.value = '';
+    openMenu.value = name;
+    await nextTick();
+    if (name === 'client') clientInput.value?.focus();
+    if (name === 'agent') agentInput.value?.focus();
+}
+
+function closeMenu() {
+    openMenu.value = '';
+}
+
+function onDocumentClick() {
+    closeMenu();
+}
+
 onMounted(() => {
     productStore.fetchAllProducts();
-    clientStore.fetchAllClients('P');
-    agentStore.fetchAllAgents('A');
-    organizationStore.fetchAllOrganizations();
+    clientStore.fetchAllClients('P').catch(() => undefined);
+    agentStore.fetchAllAgents('A').catch(() => undefined);
     quoteStore.fetchAllQuotes();
+    document.addEventListener('click', onDocumentClick);
+});
+
+onBeforeUnmount(() => {
+    document.removeEventListener('click', onDocumentClick);
 });
 
 function clearForm() {
@@ -97,20 +137,22 @@ function clearForm() {
     client.value = null;
     agent.value = null;
     branch.value = null;
-    status.value = null;
+    status.value = '';
     dateFrom.value = '';
     dateTo.value = '';
     searched.value = false;
     results.value = [];
+    closeMenu();
 }
 
 function search() {
+    closeMenu();
     const from = parseDate(dateFrom.value);
     const to = parseDate(dateTo.value);
     const clientName = client.value ? clientLabel(client.value).toLowerCase() : '';
     const agentName = agent.value ? agentLabel(agent.value).toLowerCase() : '';
     const productName = product.value?.productDesc?.toLowerCase() || '';
-    const branchName = branch.value?.orgName?.toLowerCase() || '';
+    const branchName = branch.value?.name?.toLowerCase() || '';
 
     results.value = ((quoteStore.quotes || []) as QuoteRow[]).filter((quote) => {
         if (productName && !(quote.productDesc || '').toLowerCase().includes(productName)) return false;
@@ -151,39 +193,94 @@ function cancel() {
 
         <section class="panel">
             <div class="grid">
-                <label>
+                <label class="field">
                     <span>Product</span>
-                    <v-autocomplete v-model="product" :items="products" item-title="productDesc" item-value="productCode" return-object variant="outlined" density="comfortable" hide-details placeholder="Select product" />
+                    <div class="select">
+                        <button type="button" @click.stop="toggle('product')">
+                            <em :class="{ set: product }">{{ product?.productDesc || 'Select product' }}</em>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                        </button>
+                        <div v-if="openMenu === 'product'" class="menu" @click.stop>
+                            <input v-model="menuQuery" placeholder="Search products" />
+                            <button v-for="item in menuProducts" :key="item.productCode" type="button" @click="product = item; closeMenu()">{{ item.productDesc }}</button>
+                            <p v-if="!menuProducts.length">No products match.</p>
+                        </div>
+                    </div>
                 </label>
-                <label>
+                <label class="field">
                     <span>Client</span>
-                    <v-autocomplete v-model="client" :items="clients" :item-title="clientLabel" item-value="clientCode" return-object variant="outlined" density="comfortable" hide-details placeholder="Select client" />
+                    <div class="select">
+                        <div class="control" @click.stop="openMenu === 'client' ? undefined : toggle('client')">
+                            <input v-if="openMenu === 'client'" ref="clientInput" v-model="menuQuery" placeholder="Search client" aria-label="Search client" @click.stop @keydown.esc="closeMenu" />
+                            <button v-else type="button" @click.stop="toggle('client')">
+                                <em :class="{ set: client }">{{ clientLabel(client) || 'Select client' }}</em>
+                            </button>
+                            <svg viewBox="0 0 24 24" aria-hidden="true" @click.stop="toggle('client')"><path d="M6 9l6 6 6-6"/></svg>
+                        </div>
+                        <div v-if="openMenu === 'client'" class="menu" @click.stop>
+                            <p v-if="clientStore.clientsLoading">Loading clients...</p>
+                            <button v-for="item in menuClients" :key="item.clientCode" type="button" @click="client = item; closeMenu()">{{ clientLabel(item) }}</button>
+                            <p v-if="!clientStore.clientsLoading && !menuClients.length">No clients match.</p>
+                        </div>
+                    </div>
                 </label>
-                <label>
+                <label class="field">
                     <span>Agent</span>
-                    <v-autocomplete v-model="agent" :items="agents" :item-title="agentLabel" item-value="agentCode" return-object variant="outlined" density="comfortable" hide-details placeholder="Select agent" />
+                    <div class="select">
+                        <div class="control" @click.stop="openMenu === 'agent' ? undefined : toggle('agent')">
+                            <input v-if="openMenu === 'agent'" ref="agentInput" v-model="menuQuery" placeholder="Search agent" aria-label="Search agent" @click.stop @keydown.esc="closeMenu" />
+                            <button v-else type="button" @click.stop="toggle('agent')">
+                                <em :class="{ set: agent }">{{ agentLabel(agent) || 'Select agent' }}</em>
+                            </button>
+                            <svg viewBox="0 0 24 24" aria-hidden="true" @click.stop="toggle('agent')"><path d="M6 9l6 6 6-6"/></svg>
+                        </div>
+                        <div v-if="openMenu === 'agent'" class="menu" @click.stop>
+                            <button v-for="item in menuAgents" :key="item.agentCode" type="button" @click="agent = item; closeMenu()">{{ agentLabel(item) }}</button>
+                            <p v-if="!menuAgents.length">No agents match.</p>
+                        </div>
+                    </div>
                 </label>
-                <label>
+                <label class="field">
                     <span>Branch</span>
-                    <v-autocomplete v-model="branch" :items="branches" item-title="orgName" item-value="orgCode" return-object variant="outlined" density="comfortable" hide-details placeholder="Select branch" />
+                    <div class="select">
+                        <button type="button" @click.stop="toggle('branch')">
+                            <em :class="{ set: branch }">{{ branch?.name || 'Select branch' }}</em>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                        </button>
+                        <div v-if="openMenu === 'branch'" class="menu" @click.stop>
+                            <input v-model="menuQuery" placeholder="Search branches" />
+                            <button v-for="item in menuBranches" :key="item.shtDesc" type="button" @click="branch = item; closeMenu()">{{ item.name }}</button>
+                            <p v-if="!menuBranches.length">No branches match.</p>
+                        </div>
+                    </div>
                 </label>
-                <label>
+                <label class="field">
                     <span>Status</span>
-                    <v-select v-model="status" :items="statuses" variant="outlined" density="comfortable" hide-details placeholder="Select status" clearable />
+                    <div class="select">
+                        <button type="button" @click.stop="toggle('status')">
+                            <em :class="{ set: status }">{{ status || 'Select status' }}</em>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                        </button>
+                        <div v-if="openMenu === 'status'" class="menu" @click.stop>
+                            <button type="button" @click="status = ''; closeMenu()">Select status</button>
+                            <button v-for="item in menuStatuses" :key="item" type="button" @click="status = item; closeMenu()">{{ item }}</button>
+                            <p v-if="!menuStatuses.length">No statuses yet.</p>
+                        </div>
+                    </div>
                 </label>
-                <label>
+                <label class="field">
                     <span>Date from</span>
-                    <v-text-field v-model="dateFrom" type="date" variant="outlined" density="comfortable" hide-details />
+                    <input v-model="dateFrom" class="date" type="date" />
                 </label>
-                <label>
+                <label class="field">
                     <span>Date to</span>
-                    <v-text-field v-model="dateTo" type="date" variant="outlined" density="comfortable" hide-details />
+                    <input v-model="dateTo" class="date" type="date" />
                 </label>
             </div>
             <div class="actions">
-                <v-btn class="ghost" variant="outlined" @click="clearForm">Clear</v-btn>
-                <v-btn class="search" flat @click="search">Search</v-btn>
-                <v-btn class="ghost" variant="outlined" @click="cancel">Cancel</v-btn>
+                <button type="button" class="ghost" @click="clearForm">Clear</button>
+                <button type="button" class="search" @click="search">Search</button>
+                <button type="button" class="ghost" @click="cancel">Cancel</button>
             </div>
         </section>
 
@@ -203,130 +300,282 @@ function cancel() {
 
 <style scoped>
 .page {
-    max-width: 980px;
-    margin: 8px auto 0;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+    max-width: 860px;
+    margin: 0;
+    color: #1b1838;
+    font-family: Figtree, Poppins, system-ui, sans-serif;
 }
 
 .eyebrow {
     margin: 0 0 8px;
-    color: #b4501a;
+    color: #d2641a;
     font-size: 12px;
     font-weight: 700;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
 }
 
-.intro h1,
-.results h2 {
-    margin: 0;
-    color: #1b1838;
-    font-family: Outfit, Figtree, sans-serif;
-    font-weight: 600;
-}
-
 .intro h1 {
+    margin: 0;
+    color: #241c4b;
+    font-family: Outfit, Figtree, sans-serif;
     font-size: 32px;
-    letter-spacing: -0.02em;
+    font-weight: 650;
+    letter-spacing: -0.03em;
 }
 
 .intro p:last-child {
     margin: 8px 0 0;
-    color: #5c5877;
+    color: #6d6888;
     font-size: 15px;
 }
 
 .panel {
-    padding: 28px;
-    border: 1px solid #e2dfee;
+    margin-top: 22px;
+    padding: 26px 26px 22px;
+    border: 1px solid #eceaf3;
     border-radius: 18px;
     background: #fff;
-    box-shadow: 0 1px 2px rgba(31, 26, 77, 0.04), 0 12px 32px rgba(31, 26, 77, 0.06);
+    box-shadow: 0 10px 30px rgba(36, 28, 75, 0.06);
 }
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px 20px;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 22px;
 }
 
-.grid label {
+.field {
     display: flex;
     flex-direction: column;
     gap: 8px;
+    min-width: 0;
 }
 
-.grid span {
-    color: #1b1838;
+.field > span {
+    color: #241c4b;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
+}
+
+.select {
+    position: relative;
+}
+
+.control,
+.select > button,
+.date {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    border: 1px solid #e4e0ee;
+    border-radius: 12px;
+    background: #fff;
+    color: #241c4b;
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.control {
+    position: relative;
+    padding: 0;
+    cursor: text;
+}
+
+.control > button {
+    width: 100%;
+    height: 100%;
+    padding: 0 36px 0 14px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.control input {
+    width: 100%;
+    height: 100%;
+    padding: 0 36px 0 14px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: #241c4b;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.control svg {
+    position: absolute;
+    right: 12px;
+    cursor: pointer;
+}
+
+.select button em {
+    overflow: hidden;
+    color: #9a96ad;
+    font-style: normal;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.select button em.set {
+    color: #241c4b;
+}
+
+.select svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    fill: none;
+    stroke: #8d89a3;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.menu {
+    position: absolute;
+    z-index: 5;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    max-height: 240px;
+    overflow: auto;
+    padding: 8px;
+    border: 1px solid #e4e0ee;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 12px 28px rgba(36, 28, 75, 0.12);
+}
+
+.menu input,
+.menu button,
+.menu p {
+    width: 100%;
+}
+
+.menu input {
+    height: 36px;
+    margin-bottom: 6px;
+    padding: 0 10px;
+    border: 1px solid #e4e0ee;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 13px;
+}
+
+.menu button {
+    display: block;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #241c4b;
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.menu button:hover {
+    background: #f6f4fb;
+}
+
+.menu p {
+    margin: 6px 4px;
+    color: #8d89a3;
+    font-size: 13px;
+}
+
+.date {
+    color: #241c4b;
 }
 
 .actions {
     display: flex;
     gap: 12px;
-    margin-top: 24px;
+    margin-top: 22px;
 }
 
+.ghost,
 .search {
-    background: #e87027 !important;
-    color: #1b1638 !important;
-    min-width: 108px;
-    height: 44px;
+    height: 42px;
+    min-width: 96px;
+    padding: 0 18px;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 14px;
     font-weight: 700;
-    border-radius: 10px;
+    cursor: pointer;
 }
 
 .ghost {
-    border-color: #e2dfee !important;
-    color: #1b1838 !important;
-    min-width: 108px;
-    height: 44px;
-    font-weight: 600;
-    border-radius: 10px;
+    border: 1px solid #e4e0ee;
+    background: #fff;
+    color: #241c4b;
+}
+
+.search {
+    border: 0;
+    background: #e87027;
+    color: #fff;
+}
+
+.ghost:hover {
+    border-color: #cfc9e2;
+}
+
+.search:hover {
+    background: #d86520;
 }
 
 .results h2 {
+    margin: 0 0 8px;
     font-size: 18px;
-    margin-bottom: 14px;
 }
 
 .empty {
     margin: 0;
-    color: #5c5877;
+    color: #6d6888;
 }
 
 .hit {
     width: 100%;
     display: grid;
-    grid-template-columns: 90px 1.2fr 1.4fr 100px 120px;
+    grid-template-columns: 90px 1.2fr 1.4fr 110px 120px;
     gap: 12px;
     align-items: center;
-    padding: 14px 0;
+    padding: 12px 0;
     border: 0;
-    border-top: 1px solid #eceaf4;
+    border-top: 1px solid #f0eef6;
     background: transparent;
     text-align: left;
-    color: #1b1838;
     cursor: pointer;
 }
 
 .hit:hover {
-    background: #f7f6fb;
+    background: #faf9fc;
 }
 
 .hit b {
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .hit span {
-    color: #5c5877;
+    color: #6d6888;
     font-size: 14px;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 760px) {
     .grid,
     .hit {
         grid-template-columns: 1fr;

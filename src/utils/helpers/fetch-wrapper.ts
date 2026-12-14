@@ -31,8 +31,11 @@ function authHeader(url: any) {
     // return auth header with jwt if user is logged in and request is to the api url
     const { user } = useAuthStore();
     const isLoggedIn = !!user?.token;
-    const isApiUrl = url.startsWith(import.meta.env.VITE_API_URL);
-    if (isLoggedIn && isApiUrl) {
+    const isApiUrl = typeof url === 'string' && url.startsWith(import.meta.env.VITE_API_URL);
+    // Sign-in and password calls must not carry an old token. The server
+    // rejects a bad or expired JWT before it reads the new credentials.
+    const isAuthCall = typeof url === 'string' && url.includes('/auth/');
+    if (isLoggedIn && isApiUrl && !isAuthCall) {
         return { Authorization: `Bearer ${user.token}` };
     } else {
         return {};

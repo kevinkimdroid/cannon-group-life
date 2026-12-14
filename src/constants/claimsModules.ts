@@ -10,7 +10,7 @@ export const claimsModules: ClaimsModule[] = [
     {
         title: 'Claims Booking',
         name: 'ClaimsBooking',
-        to: '/claimsManagement',
+        to: '/claims/booking',
         summary: 'Register a new claim against a policy.',
         category: 'Claims'
     },

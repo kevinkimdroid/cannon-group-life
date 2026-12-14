@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia';
+import { useTicketStore } from '@/stores/tickets/Ticket';
 // project imports
 import axios from '@/utils/axios';
 import type { quote, quoteSummary, quoteStats, saveQuoteResponse, pushQuoteResponse, checkOffInst, payments } from '@/types/quotes/Quote.ts';
@@ -149,6 +150,21 @@ export const useQuotesStore = defineStore({
                 });
 
                 this.savedQuoteRes = response.data;
+                const saved = response.data?.data || response.data || {};
+                const reference = String(saved.quoteCode || saved.quoteNo || quoteData?.quoteCode || '');
+                const client = [quoteData?.otherNames, quoteData?.surname, quoteData?.clientName].filter(Boolean).join(' ').trim();
+                if (reference || client) {
+                    useTicketStore().openTransactionTickets({
+                        transactionKey: `QTE-${reference || client}`,
+                        client,
+                        referenceNo: reference,
+                        customerRefNo: reference,
+                        remarks: 'Quotation',
+                        tickets: [
+                            { sysModule: 'Quotations', ticketName: 'Quotation', route: '/quotations' }
+                        ]
+                    });
+                }
 
                 return response.data;
             } catch (error) {

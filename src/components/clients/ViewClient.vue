@@ -17,7 +17,9 @@ onMounted(() => {
     store.fetchTQClientDetails(clientCode);
 });
 const getClientDetails: any = computed(() => {
-    return store.selectedClient;
+    const client = store.selectedClient as unknown;
+    if (client && typeof client === 'object' && !Array.isArray(client)) return client;
+    return {};
 });
 
 const tab = ref(null);

@@ -1,5 +1,6 @@
 import { underwritingModules } from '@/constants/underwritingModules';
-import { claimsModules } from '@/constants/claimsModules';
+import { groupLifeRoutes } from './GroupLifeRoutes';
+import { moduleRoutes, hasModule } from '@/modules';
 
 const underwritingPages = import.meta.glob('../views/underwriting/*.vue');
 
@@ -16,6 +17,9 @@ const MainRoutes = {
     redirect: '/main',
     component: () => import('@/layouts/full/FullLayout.vue'),
     children: [
+        ...groupLifeRoutes,
+        // Menu pages drawn from src/modules (claims, underwriting, accounts, reporting, set-ups).
+        ...moduleRoutes,
         {
             name: 'Home',
             path: '/',
@@ -50,6 +54,11 @@ const MainRoutes = {
             name: 'PolicyEndorsements',
             path: '/policyAdministration/:productCode/endorsements',
             component: () => import('@/views/policyAdministration/policies/PolicyEndorsement.vue'),
+        },
+        {
+            name: 'PolicyWorkspace',
+            path: '/underwriting/policy-workspace',
+            component: () => import('@/views/underwriting/PolicyWorkspace.vue'),
         },
         {
             name: 'ClaimsManagement',
@@ -87,6 +96,11 @@ const MainRoutes = {
             name: 'QuotesList',
             path: '/quotations',
             component: () => import('@/views/quotations/quotes/QuotesList.vue'),
+        },
+        {
+            name: 'BasicQuotationDetails',
+            path: '/quotations/details',
+            component: () => import('@/views/quotations/quotes/QuotationDetails.vue'),
         },
         {
             name: 'QuotationEnquiry',
@@ -153,20 +167,14 @@ const MainRoutes = {
             path: '/paymentsAdministration',
             component: () => import('@/views/paymentsAdministration/Index.vue'),
         },
-        ...claimsModules
-            .filter((module) => module.to !== '/claimsManagement')
-            .map((module) => ({
-                name: module.name,
-                path: module.to,
-                component: () => import('@/views/underwriting/Module.vue'),
-                meta: {
-                    requiresAuth: true,
-                    title: module.title,
-                    summary: module.summary
-                }
-            })),
+        {
+            name: 'SetupsIndex',
+            path: '/configurations/setups',
+            component: () => import('@/views/configurations/SetupsIndex.vue'),
+            meta: { requiresAuth: true }
+        },
         ...underwritingModules
-            .filter((module) => !module.usesExistingPage)
+            .filter((module) => !module.usesExistingPage && !hasModule(module.to))
             .map((module) => ({
             name: module.name,
             path: module.to,
@@ -204,6 +212,16 @@ const MainRoutes = {
             component: () => import('@/views/invoices/InvoicesList.vue'),
         },
         {
+            name: 'WorkQueue',
+            path: '/work-queue',
+            component: () => import('@/views/tickets/PendingTickets.vue'),
+        },
+        {
+            name: 'TicketManagement',
+            path: '/ticketing/management',
+            component: () => import('@/views/tickets/TicketManagement.vue'),
+        },
+        {
             name: 'ServiceRequest',
             path: '/agents/serviceRequest',
             component: () => import('@/views/agents/ServiceRequest.vue'),
@@ -217,6 +235,16 @@ const MainRoutes = {
             name: 'OrganizationsList',
             path: '/configurations/organizations',
             component: () => import('@/views/configurations/organizations/OrganizationsList.vue'),
+        },
+        {
+            name: 'AccessGroups',
+            path: '/configurations/accessGroups',
+            component: () => import('@/views/configurations/accessGroups/AccessGroups.vue'),
+        },
+        {
+            name: 'Branches',
+            path: '/configurations/branches',
+            component: () => import('@/views/configurations/branches/Branches.vue'),
         },
         {
             name: 'ProductsList',
@@ -283,16 +311,7 @@ const MainRoutes = {
             path: '/notifications',
             component: () => import('@/views/notifications/Notification.vue')
         },
-        {
-            name: 'OperationalReports',
-            path: '/reporting',
-            component: () => import('@/views/underwriting/Module.vue'),
-            meta: {
-                requiresAuth: true,
-                title: 'Operational Reports',
-                summary: 'Commission, premium and claims reports for Cannon Group Life and Pension.'
-            }
-        },       
+        { name: 'OperationalReports', path: '/reporting', redirect: '/reporting/underwriting' }
     ]
 };
 

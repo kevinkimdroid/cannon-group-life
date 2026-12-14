@@ -8,7 +8,7 @@ import { useAuthStore } from '@/stores/auth';
 
 const authStore = useAuthStore();
 
-const userModules = ref(authStore.user?.user.roles[0].roleModules);
+const userModules = ref(authStore.user?.user?.roles?.[0]?.roleModules ?? []);
 
 const canConvertToProposal = computed(() =>
   hasAccessToArea(userModules.value, 'QUOTATIONS')

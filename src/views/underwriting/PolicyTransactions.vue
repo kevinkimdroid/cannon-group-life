@@ -4,18 +4,24 @@ import { useRoute, useRouter } from 'vue-router';
 import { useProductsStore } from '@/stores/products/Product';
 import { useClientStore } from '@/stores/clients/Client';
 import { useAgentStore } from '@/stores/agents/Agent';
-import { useOrganizationsStore } from '@/stores/organizations/Organization';
+import { useAccessGroupStore } from '@/stores/setups/AccessGroup';
+import { useBranchStore } from '@/stores/setups/Branch';
 import type { product } from '@/types/products/Product';
+import { mergeProductCatalog } from '@/stores/products/productCatalog';
+import { useTicketStore } from '@/stores/tickets/Ticket';
+import PolicyEnquiry from '@/views/underwriting/PolicyEnquiry.vue';
 import type { client } from '@/types/clients/Client';
 import type { agent } from '@/types/agents/Agent';
-import type { organization } from '@/types/organizations/Organization';
+import type { accessGroup } from '@/types/setups/AccessGroup';
 
 const router = useRouter();
 const route = useRoute();
 const productStore = useProductsStore();
 const clientStore = useClientStore();
 const agentStore = useAgentStore();
-const organizationStore = useOrganizationsStore();
+const accessGroupStore = useAccessGroupStore();
+const branchStore = useBranchStore();
+const ticketStore = useTicketStore();
 
 const options = [
     { title: 'New Business Transaction', value: 'new-business' },
@@ -28,7 +34,7 @@ const options = [
 ];
 
 const selected = ref(options[0].value);
-const step = ref<'choose' | 'new-business'>(route.query.step === 'new-business' ? 'new-business' : 'choose');
+const step = ref<'choose' | 'new-business' | 'policy-details' | 'enquiry'>(route.query.step === 'new-business' ? 'new-business' : route.query.step === 'enquiry' ? 'enquiry' : 'choose');
 const product = ref<product | null>(null);
 const client = ref<client | null>(null);
 const clientDivision = ref('');
@@ -38,10 +44,31 @@ const commissionRate = ref<number | null>(null);
 const wht = ref<number | null>(null);
 const effectiveDate = ref('');
 const reusePolicyNo = ref(false);
-const accessGroup = ref<organization | null>(null);
+const accessGroup = ref<accessGroup | null>(null);
 const documentRef = ref('');
 const umbrellaPolicy = ref(false);
 const formError = ref('');
+const branch = ref('');
+const policyCovers = ref('Self & Dependants');
+const coinsurance = ref(false);
+const facultativeType = ref('None');
+const frequency = ref('Monthly');
+const durationType = ref('');
+const calculationType = ref('');
+const investmentRider = ref('No');
+const totalClaimsPaid = ref('');
+const totalPremiumPaid = ref('');
+const schemeYears = ref('');
+const policyNumber = ref('');
+const manualPolicyNo = ref(false);
+const transactionKey = ref('');
+
+const policyCoverOptions = ['Self Only', 'Self & Spouse', 'Self & Children', 'Self & Dependants'];
+const facultativeOptions = ['None', 'Facultative'];
+const frequencyOptions = ['Monthly', 'Quarterly', 'Semi Annually', 'Annually', 'Single Premium'];
+const durationOptions = ['Years', 'Months', 'To Retirement'];
+const calculationOptions = ['Individual', 'Group', 'Unit Rate'];
+const riderOptions = ['Yes', 'No'];
 const pickerOpen = ref(false);
 const pickerKind = ref<'product' | 'client' | 'agent'>('product');
 const draft = ref<product | null>(null);
@@ -55,7 +82,8 @@ const filteredProducts = computed(() => {
     const name = filters.value.name.trim().toLowerCase();
     const type = filters.value.type.trim().toLowerCase();
     const umbrella = filters.value.umbrella.trim().toLowerCase();
-    return (productStore.products || []).filter((item) => {
+    const source = productStore.products?.length ? productStore.products : mergeProductCatalog([], []);
+    return source.filter((item) => {
         if (short && !(item.productShtDesc || '').toLowerCase().includes(short)) return false;
         if (name && !(item.productDesc || '').toLowerCase().includes(name)) return false;
         if (type && !(item.productType || '').toLowerCase().includes(type)) return false;
@@ -65,6 +93,7 @@ const filteredProducts = computed(() => {
 });
 
 const productLabel = computed(() => product.value?.productDesc || product.value?.productShtDesc || '');
+const branches = computed(() => [...branchStore.branches].sort((a, b) => a.shtDesc.localeCompare(b.shtDesc)));
 
 function personName(item?: { clientOtherNames?: string; clientName?: string; agentOtherNames?: string; agentName?: string } | null) {
     if (!item) return '';
@@ -78,19 +107,25 @@ const agentLabel = computed(() => personName(agent.value));
 
 const filteredClients = computed(() => {
     const q = partyQuery.value.trim().toLowerCase();
-    return (clientStore.clients || []).filter((item) => {
+    const source = Array.isArray(clientStore.clients) ? clientStore.clients : [];
+    return source.filter((item) => {
+        if (!item) return false;
         if (!q) return true;
         return [personName(item), item.clientCode, item.clientTelephone, item.clientIdNumber].join(' ').toLowerCase().includes(q);
     });
 });
+const visibleClients = computed(() => filteredClients.value.slice(0, 40));
 
 const filteredAgents = computed(() => {
     const q = partyQuery.value.trim().toLowerCase();
-    return (agentStore.agents || []).filter((item) => {
+    const source = Array.isArray(agentStore.agents) ? agentStore.agents : [];
+    return source.filter((item) => {
+        if (!item) return false;
         if (!q) return true;
         return [personName(item), item.agentCode, item.agentTelephone].join(' ').toLowerCase().includes(q);
     });
 });
+const visibleAgents = computed(() => filteredAgents.value.slice(0, 40));
 
 function openPicker(kind: 'product' | 'client' | 'agent' = 'product') {
     pickerKind.value = kind;
@@ -98,10 +133,17 @@ function openPicker(kind: 'product' | 'client' | 'agent' = 'product') {
     if (kind === 'product') {
         draft.value = product.value;
         filters.value = { short: '', name: '', type: '', umbrella: '' };
+        productStore.fetchAllProducts();
     } else if (kind === 'client') {
         clientDraft.value = client.value;
+        if (!clientStore.clients?.length && !clientStore.clientsLoading) {
+            clientStore.fetchAllClients('P').catch(() => undefined);
+        }
     } else {
         agentDraft.value = agent.value;
+        if (!agentStore.agents?.length && !agentStore.agentsLoading) {
+            agentStore.fetchAllAgents('A').catch(() => undefined);
+        }
     }
     pickerOpen.value = true;
 }
@@ -134,20 +176,18 @@ function confirmAgent(item?: agent) {
 }
 
 watch(
-    () => organizationStore.organizations,
+    () => accessGroupStore.groups,
     (list) => {
         if (accessGroup.value || !list?.length) return;
-        const match = list.find((item) => (item.orgName || '').trim().toUpperCase() === 'DEFAULT GROUP');
-        if (match) accessGroup.value = match;
+        accessGroup.value = list.find((item) => item.shtDesc === 'DEF') || list[0];
     },
     { immediate: true }
 );
 
 onMounted(() => {
     productStore.fetchAllProducts();
-    clientStore.fetchAllClients('P');
-    agentStore.fetchAllAgents('A');
-    organizationStore.fetchAllOrganizations();
+    clientStore.fetchAllClients('P').catch(() => undefined);
+    agentStore.fetchAllAgents('A').catch(() => undefined);
 });
 
 function cancel() {
@@ -159,9 +199,28 @@ function backToChoices() {
     formError.value = '';
 }
 
+function startUnderwriting() {
+    if (!transactionKey.value) transactionKey.value = `NB-${Date.now()}`;
+    ticketStore.openTransactionTickets({
+        transactionKey: transactionKey.value,
+        client: clientLabel.value,
+        referenceNo: documentRef.value.trim(),
+        customerRefNo: '',
+        remarks: 'Underwrite Policy',
+        tickets: [
+            { sysModule: 'Underwriting', ticketName: 'Underwrite Policy', route: '/underwriting/policy-transactions?step=new-business' }
+        ]
+    });
+}
+
 function next() {
     if (selected.value === 'new-business') {
+        startUnderwriting();
         step.value = 'new-business';
+        return;
+    }
+    if (selected.value === 'enquiry') {
+        step.value = 'enquiry';
     }
 }
 
@@ -178,38 +237,99 @@ function continueNewBusiness() {
     if (!hasNumber(commissionRate.value)) missing.push('Commission Rate');
     if (!hasNumber(wht.value)) missing.push('WHT');
     if (!effectiveDate.value) missing.push('Effective Date');
-    if (!accessGroup.value?.orgCode) missing.push('Access Group');
+    if (!accessGroup.value?.shtDesc) missing.push('Access Group');
     if (!documentRef.value.trim()) missing.push('Document Ref No');
     if (missing.length) {
         formError.value = `Fill in ${missing.join(', ')} before continuing.`;
         return;
     }
     formError.value = '';
+    step.value = 'policy-details';
+}
+
+function generatePolicyNumber() {
+    const prefix = (product.value?.productShtDesc || 'POL').replace(/\s+/g, '');
+    const year = new Date().getFullYear();
+    const seq = String(Date.now()).slice(-6);
+    policyNumber.value = `${prefix}/${year}/${seq}`;
+    manualPolicyNo.value = false;
+}
+
+function finishPolicyDetails() {
+    if (!policyNumber.value.trim()) {
+        formError.value = manualPolicyNo.value
+            ? 'Enter the policy number.'
+            : 'Generate a policy number, or tick manual policy number and enter one.';
+        return;
+    }
+    if (!product.value || !client.value) {
+        step.value = 'new-business';
+        return;
+    }
+    formError.value = '';
     productStore.setProductData(product.value);
     if (client.value) clientStore.setClientData([client.value]);
-    router.push({
-        name: 'CapturePolicy',
-        params: { productCode: product.value.productCode },
-        query: {
-            clientCode: client.value?.clientCode || '',
-            clientDivision: clientDivision.value,
-            agentCode: agent.value?.agentCode || '',
-            commissionRate: commissionRate.value ?? '',
-            wht: wht.value ?? '',
-            effectiveDate: effectiveDate.value,
-            reusePolicyNo: reusePolicyNo.value ? 'Y' : 'N',
-            accessGroup: accessGroup.value?.orgCode || '',
-            documentRef: documentRef.value,
-            umbrella: umbrellaPolicy.value ? 'Y' : 'N',
-            jointAgents: jointAgents.value ? 'Y' : 'N'
-        }
+    const reference = documentRef.value.trim();
+    const customerRef = [product.value.productShtDesc, reference].filter(Boolean).join('/');
+    if (!transactionKey.value) startUnderwriting();
+    const query = {
+        productCode: product.value.productCode,
+        productDesc: product.value.productDesc || product.value.productShtDesc || '',
+        clientCode: client.value?.clientCode || '',
+        clientName: clientLabel.value,
+        agentName: agentLabel.value,
+        accessGroupDesc: accessGroup.value?.desc || '',
+        clientDivision: clientDivision.value,
+        agentCode: agent.value?.agentCode || '',
+        commissionRate: String(commissionRate.value ?? ''),
+        wht: String(wht.value ?? ''),
+        effectiveDate: effectiveDate.value,
+        reusePolicyNo: reusePolicyNo.value ? 'Y' : 'N',
+        accessGroup: accessGroup.value?.shtDesc || '',
+        documentRef: documentRef.value,
+        umbrella: umbrellaPolicy.value ? 'Y' : 'N',
+        jointAgents: jointAgents.value ? 'Y' : 'N',
+        branch: branch.value,
+        policyCovers: policyCovers.value,
+        coinsurance: coinsurance.value ? 'Y' : 'N',
+        facultativeType: facultativeType.value,
+        frequency: frequency.value,
+        durationType: durationType.value,
+        calculationType: calculationType.value,
+        investmentRider: investmentRider.value,
+        totalClaimsPaid: totalClaimsPaid.value,
+        totalPremiumPaid: totalPremiumPaid.value,
+        schemeYears: schemeYears.value,
+        policyNumber: policyNumber.value.trim(),
+        manualPolicyNo: manualPolicyNo.value ? 'Y' : 'N'
+    };
+    localStorage.setItem('cannon-policy-draft', JSON.stringify(query));
+    const workspace = router.resolve({ name: 'PolicyWorkspace', query }).fullPath;
+    ticketStore.fillTransaction(transactionKey.value, {
+        client: clientLabel.value,
+        referenceNo: reference,
+        customerRefNo: customerRef,
+        remarks: `${product.value.productDesc || 'New business'} for ${clientLabel.value}`,
+        route: workspace
     });
+    ticketStore.openTransactionTickets({
+        transactionKey: transactionKey.value,
+        client: clientLabel.value,
+        referenceNo: reference,
+        customerRefNo: customerRef,
+        remarks: `${product.value.productDesc || 'New business'} for ${clientLabel.value}`,
+        tickets: [
+            { sysModule: 'Endorsement', ticketName: 'Wait for Required Documents', route: `/policyAdministration/${product.value.productCode}/endorsements` },
+            { sysModule: 'Medicals', ticketName: 'Process Medicals', route: '/underwriting/policy-medicals' }
+        ]
+    });
+    router.push({ name: 'PolicyWorkspace', query });
 }
 </script>
 
 <template>
-    <div class="page" :class="{ wide: step === 'new-business' }">
-        <header class="intro">
+    <div class="page" :class="{ wide: step === 'new-business', sheet: step === 'policy-details' || step === 'enquiry' }">
+        <header v-if="step !== 'enquiry'" class="intro">
             <p class="eyebrow">Underwriting</p>
             <h1>Policy transactions</h1>
         </header>
@@ -228,7 +348,7 @@ function continueNewBusiness() {
             </div>
         </section>
 
-        <section v-else class="panel">
+        <section v-else-if="step === 'new-business'" class="panel">
             <h2>Enter new business basic details</h2>
             <p v-if="formError" class="form-error">{{ formError }}</p>
             <div class="details">
@@ -292,9 +412,9 @@ function continueNewBusiness() {
                     <v-autocomplete
                         v-model="accessGroup"
                         class="access"
-                        :items="organizationStore.organizations || []"
-                        item-title="orgName"
-                        item-value="orgCode"
+                        :items="accessGroupStore.groups"
+                        item-title="desc"
+                        item-value="shtDesc"
                         return-object
                         variant="outlined"
                         density="compact"
@@ -314,6 +434,95 @@ function continueNewBusiness() {
             <div class="actions">
                 <v-btn class="cancel" variant="outlined" @click="backToChoices">Cancel</v-btn>
                 <v-btn class="next" flat @click="continueNewBusiness">Next</v-btn>
+            </div>
+        </section>
+
+        <PolicyEnquiry v-else-if="step === 'enquiry'" @exit="step = 'choose'" />
+
+        <section v-else class="panel">
+            <h2>Enter policy details</h2>
+            <p v-if="formError" class="form-error">{{ formError }}</p>
+            <div class="policy-grid">
+                <div>
+                    <h3>Cover description</h3>
+                    <label class="stack">
+                        Branch
+                        <select v-model="branch" class="text">
+                            <option value="">Select branch</option>
+                            <option v-for="item in branches" :key="item.shtDesc" :value="item.name">{{ item.name }}</option>
+                        </select>
+                    </label>
+                    <label class="stack">
+                        Policy covers
+                        <select v-model="policyCovers" class="text">
+                            <option v-for="item in policyCoverOptions" :key="item" :value="item">{{ item }}</option>
+                        </select>
+                    </label>
+                    <label class="check">Coinsurance? <input v-model="coinsurance" type="checkbox" /></label>
+                    <label class="stack">
+                        Facultative type
+                        <select v-model="facultativeType" class="text">
+                            <option v-for="item in facultativeOptions" :key="item" :value="item">{{ item }}</option>
+                        </select>
+                    </label>
+                </div>
+                <div>
+                    <h3>Calculation description</h3>
+                    <label class="stack">
+                        Frequency of payment
+                        <select v-model="frequency" class="text">
+                            <option v-for="item in frequencyOptions" :key="item" :value="item">{{ item }}</option>
+                        </select>
+                    </label>
+                    <label class="stack">
+                        Duration type
+                        <select v-model="durationType" class="text">
+                            <option value="">Select duration</option>
+                            <option v-for="item in durationOptions" :key="item" :value="item">{{ item }}</option>
+                        </select>
+                    </label>
+                    <label class="stack">
+                        Calculation type
+                        <select v-model="calculationType" class="text">
+                            <option value="">Select calculation</option>
+                            <option v-for="item in calculationOptions" :key="item" :value="item">{{ item }}</option>
+                        </select>
+                    </label>
+                    <label class="stack">
+                        Investment rider allowed?
+                        <select v-model="investmentRider" class="text">
+                            <option v-for="item in riderOptions" :key="item" :value="item">{{ item }}</option>
+                        </select>
+                    </label>
+                </div>
+                <div>
+                    <h3>Scheme history</h3>
+                    <label class="stack">
+                        Total claims paid
+                        <input v-model="totalClaimsPaid" class="text" />
+                    </label>
+                    <label class="stack">
+                        Total premium paid
+                        <input v-model="totalPremiumPaid" class="text" />
+                    </label>
+                    <label class="stack">
+                        No. of years
+                        <input v-model="schemeYears" class="text" />
+                    </label>
+                </div>
+            </div>
+            <div class="policy-no">
+                <label class="stack">
+                    Policy number
+                    <input v-model="policyNumber" class="text" :readonly="!manualPolicyNo" />
+                </label>
+                <button type="button" class="generate" @click="generatePolicyNumber">Generate policy number</button>
+                <label class="check">Manual policy number <input v-model="manualPolicyNo" type="checkbox" /></label>
+            </div>
+            <div class="actions">
+                <v-btn class="cancel" variant="outlined" @click="backToChoices">Cancel</v-btn>
+                <v-btn class="cancel" variant="outlined" @click="step = 'new-business'; formError = ''">Previous</v-btn>
+                <v-btn class="next" flat @click="finishPolicyDetails">Next</v-btn>
             </div>
         </section>
 
@@ -360,7 +569,8 @@ function continueNewBusiness() {
                             </tr>
                         </tbody>
                     </table>
-                    <table v-else-if="pickerKind === 'client'">
+                    <template v-else-if="pickerKind === 'client'">
+                    <table>
                         <thead>
                             <tr>
                                 <th>Name</th>
@@ -369,11 +579,17 @@ function continueNewBusiness() {
                             </tr>
                         </thead>
                         <tbody>
-                            <tr v-if="!filteredClients.length">
+                            <tr v-if="clientStore.clientsLoading">
+                                <td colspan="3" class="empty">Loading clients...</td>
+                            </tr>
+                            <tr v-else-if="clientStore.clientsError">
+                                <td colspan="3" class="empty">{{ clientStore.clientsError }}</td>
+                            </tr>
+                            <tr v-else-if="!filteredClients.length">
                                 <td colspan="3" class="empty">No clients match.</td>
                             </tr>
                             <tr
-                                v-for="item in filteredClients"
+                                v-for="item in visibleClients"
                                 :key="item.clientCode"
                                 :class="{ on: clientDraft?.clientCode === item.clientCode }"
                                 @click="clientDraft = item"
@@ -385,6 +601,8 @@ function continueNewBusiness() {
                             </tr>
                         </tbody>
                     </table>
+                    <p v-if="filteredClients.length > visibleClients.length" class="more">Showing {{ visibleClients.length }} of {{ filteredClients.length }}. Search to narrow the list.</p>
+                    </template>
                     <table v-else>
                         <thead>
                             <tr>
@@ -394,11 +612,17 @@ function continueNewBusiness() {
                             </tr>
                         </thead>
                         <tbody>
-                            <tr v-if="!filteredAgents.length">
+                            <tr v-if="agentStore.agentsLoading">
+                                <td colspan="3" class="empty">Loading agents...</td>
+                            </tr>
+                            <tr v-else-if="agentStore.agentsError">
+                                <td colspan="3" class="empty">{{ agentStore.agentsError }}</td>
+                            </tr>
+                            <tr v-else-if="!filteredAgents.length">
                                 <td colspan="3" class="empty">No agents match.</td>
                             </tr>
                             <tr
-                                v-for="item in filteredAgents"
+                                v-for="item in visibleAgents"
                                 :key="item.agentCode"
                                 :class="{ on: agentDraft?.agentCode === item.agentCode }"
                                 @click="agentDraft = item"
@@ -410,6 +634,7 @@ function continueNewBusiness() {
                             </tr>
                         </tbody>
                     </table>
+                    <p v-if="pickerKind === 'agent' && filteredAgents.length > visibleAgents.length" class="more">Showing {{ visibleAgents.length }} of {{ filteredAgents.length }}. Search to narrow the list.</p>
                 </div>
                 <footer>
                     <v-btn v-if="pickerKind === 'product'" class="next" flat :disabled="!draft" @click="confirmProduct()">OK</v-btn>
@@ -433,6 +658,83 @@ function continueNewBusiness() {
 
 .page.wide {
     max-width: 860px;
+}
+
+.page.sheet {
+    max-width: 1120px;
+}
+
+.policy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    margin-top: 8px;
+}
+
+.policy-grid h3 {
+    margin: 0 0 12px;
+    color: #b4501a;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.stack {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+    color: #1b1838;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.stack .text,
+select.text {
+    width: 100%;
+    background: #fff;
+}
+
+.policy-no {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 8px;
+    padding-top: 14px;
+    border-top: 1px solid #eceaf4;
+}
+
+.policy-no .stack {
+    margin: 0;
+    min-width: 240px;
+}
+
+.policy-no .text[readonly] {
+    background: #f7f6fb;
+}
+
+.generate {
+    height: 40px;
+    padding: 0 14px;
+    border: 1px solid #e2dfee;
+    border-radius: 8px;
+    background: #fff;
+    color: #241f5a;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.generate:hover {
+    border-color: #e87027;
+    color: #e87027;
+}
+
+@media (max-width: 900px) {
+    .policy-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 .eyebrow {
@@ -763,6 +1065,13 @@ function continueNewBusiness() {
 .picker .empty {
     color: #5c5877;
     cursor: default;
+}
+
+.more {
+    margin: 0;
+    padding: 8px 16px 12px;
+    color: #5c5877;
+    font-size: 12px;
 }
 
 .picker footer {

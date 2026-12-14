@@ -5,6 +5,7 @@ import { useStore } from 'vuex';
 import { useProductsStore } from '@/stores/products/Product';
 import { useQuotesStore } from '@/stores/quotes/Quote';
 import type { product } from '@/types/products/Product';
+import { mergeProductCatalog } from '@/stores/products/productCatalog';
 
 type QuoteRow = {
     quoteCode?: string;
@@ -37,15 +38,13 @@ const searched = ref(false);
 const results = ref<QuoteRow[]>([]);
 const formError = ref('');
 
-const products = computed(() => productStore.products || []);
+const products = computed(() => mergeProductCatalog(productStore.products || [], []));
+const pickerOpen = ref(false);
+const picker = ref<'product' | 'quotation'>('product');
+const pickerQuery = ref('');
+const productDraft = ref<product | null>(null);
+const quoteDraft = ref<QuoteRow | null>(null);
 const quotes = computed(() => (quoteStore.quotes || []) as QuoteRow[]);
-const productOptions = computed(() =>
-    products.value.map((item) => ({
-        ...item,
-        label: [item.productCode, item.productDesc].filter(Boolean).join(' — ')
-    }))
-);
-
 function text(value: unknown) {
     return String(value ?? '').trim().toLowerCase();
 }
@@ -130,65 +129,147 @@ function openQuote(quote: QuoteRow) {
 function exit() {
     router.push('/dashboard');
 }
+
+const productLabel = computed(() => product.value?.productDesc || product.value?.productShtDesc || '');
+const quotationLabel = computed(() => quotation.value?.quoteCode || '');
+
+const pickerProducts = computed(() => {
+    const q = pickerQuery.value.trim().toLowerCase();
+    return products.value.filter((item) => {
+        if (!q) return true;
+        return [item.productShtDesc, item.productDesc, item.productCode, item.productType].join(' ').toLowerCase().includes(q);
+    });
+});
+
+const pickerQuotes = computed(() => {
+    const q = pickerQuery.value.trim().toLowerCase();
+    return quotations.value.filter((quote) => {
+        if (!q) return true;
+        return [quote.quoteCode, quote.clientName, documentRefOf(quote)].join(' ').toLowerCase().includes(q);
+    }).slice(0, 40);
+});
+
+function openPicker(kind: 'product' | 'quotation') {
+    picker.value = kind;
+    pickerQuery.value = '';
+    productDraft.value = product.value;
+    quoteDraft.value = quotation.value;
+    pickerOpen.value = true;
+}
+
+function closePicker() {
+    pickerOpen.value = false;
+}
+
+function confirmProduct(item?: product) {
+    const chosen = item || productDraft.value;
+    if (!chosen) return;
+    product.value = chosen;
+    closePicker();
+}
+
+function confirmQuotation(item?: QuoteRow) {
+    const chosen = item || quoteDraft.value;
+    if (!chosen) return;
+    quotation.value = chosen;
+    closePicker();
+}
 </script>
 
 <template>
     <div class="page">
-        <header class="intro">
-            <p class="eyebrow">Underwriting</p>
-            <h1>Select a quotation to convert to policy</h1>
-        </header>
-
-        <section class="panel">
+        <section class="sheet">
+            <h1>Select a Quotation To Convert to Policy</h1>
             <p v-if="formError" class="form-error">{{ formError }}</p>
-            <div class="fields">
-                <label>
-                    <span>Product ID</span>
-                    <v-autocomplete
-                        v-model="product"
-                        :items="productOptions"
-                        item-title="label"
-                        item-value="productCode"
-                        return-object
-                        variant="outlined"
-                        density="compact"
-                        hide-details
-                        placeholder="Select product"
-                        clearable
-                    />
-                </label>
-                <label>
-                    <span>Quotation No</span>
-                    <v-autocomplete
-                        v-model="quotation"
-                        :items="quotations"
-                        item-title="quoteCode"
-                        item-value="quoteCode"
-                        return-object
-                        variant="outlined"
-                        density="compact"
-                        hide-details
-                        :placeholder="product && !quotations.length ? 'No quotations for this product' : 'Select quotation'"
-                        no-data-text="No quotations for this product"
-                        clearable
-                    />
-                </label>
-                <label>
-                    <span>Document Ref No.</span>
-                    <v-text-field
-                        v-model="documentRef"
-                        variant="outlined"
-                        density="compact"
-                        hide-details
-                        placeholder="Enter document reference"
-                    />
-                </label>
+            <div class="row">
+                <span>Product ID</span>
+                <div class="lov">
+                    <input :value="productLabel" readonly placeholder="Select product" @click="openPicker('product')" />
+                    <button type="button" aria-label="Select product" @click="openPicker('product')">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="row">
+                <span>Quotation No</span>
+                <div class="lov">
+                    <input :value="quotationLabel" readonly placeholder="Select quotation" @click="openPicker('quotation')" />
+                    <button type="button" aria-label="Select quotation" @click="openPicker('quotation')">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="row">
+                <span>Document Ref No.</span>
+                <input v-model="documentRef" class="text" />
             </div>
             <div class="actions">
-                <v-btn class="search" flat @click="search">Search</v-btn>
-                <v-btn class="exit" variant="outlined" @click="exit">Exit</v-btn>
+                <button type="button" class="search" @click="search">Search</button>
+                <button type="button" class="exit" @click="exit">Exit</button>
             </div>
         </section>
+
+        <v-dialog v-model="pickerOpen" max-width="720">
+            <div class="picker">
+                <header>
+                    <h2>{{ picker === 'product' ? 'Select product' : 'Select quotation' }}</h2>
+                    <button type="button" aria-label="Close" @click="closePicker">×</button>
+                </header>
+                <input v-model="pickerQuery" class="find" :placeholder="picker === 'product' ? 'Search products' : 'Search quotations'" />
+                <div class="table-wrap">
+                    <table v-if="picker === 'product'">
+                        <thead>
+                            <tr>
+                                <th>Short Desc</th>
+                                <th>Product</th>
+                                <th>Product Type</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-if="!pickerProducts.length"><td colspan="3" class="empty">No products match.</td></tr>
+                            <tr
+                                v-for="item in pickerProducts"
+                                :key="item.productCode"
+                                :class="{ on: productDraft?.productCode === item.productCode }"
+                                @click="productDraft = item"
+                                @dblclick="confirmProduct(item)"
+                            >
+                                <td>{{ item.productShtDesc }}</td>
+                                <td>{{ item.productDesc }}</td>
+                                <td>{{ item.productType }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table v-else>
+                        <thead>
+                            <tr>
+                                <th>Quotation No</th>
+                                <th>Client</th>
+                                <th>Document Ref</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-if="!pickerQuotes.length"><td colspan="3" class="empty">No quotations match.</td></tr>
+                            <tr
+                                v-for="quote in pickerQuotes"
+                                :key="quote.quoteCode"
+                                :class="{ on: quoteDraft?.quoteCode === quote.quoteCode }"
+                                @click="quoteDraft = quote"
+                                @dblclick="confirmQuotation(quote)"
+                            >
+                                <td>{{ quote.quoteCode }}</td>
+                                <td>{{ quote.clientName || '—' }}</td>
+                                <td>{{ documentRefOf(quote) || '—' }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <footer>
+                    <button type="button" @click="picker === 'product' ? confirmProduct() : confirmQuotation()">Select</button>
+                    <button type="button" class="exit" @click="closePicker">Cancel</button>
+                </footer>
+            </div>
+        </v-dialog>
 
         <section v-if="searched" class="results">
             <p v-if="!results.length" class="empty">No quotations match this search.</p>
@@ -216,86 +297,158 @@ function exit() {
 
 <style scoped>
 .page {
-    max-width: 520px;
-    margin: 4px 0 0;
+    max-width: 640px;
     display: flex;
     flex-direction: column;
     gap: 14px;
+    color: #1a2740;
+    font-family: Figtree, Poppins, system-ui, sans-serif;
 }
 
-.eyebrow {
-    margin: 0 0 4px;
-    color: #b4501a;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-}
-
-.intro h1 {
-    margin: 0;
-    color: #1b1838;
-    font-family: Outfit, Figtree, sans-serif;
-    font-size: 24px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-}
-
-.panel {
-    padding: 18px 20px 16px;
-    border: 1px solid #e2dfee;
-    border-radius: 14px;
+.sheet,
+.picker {
     background: #fff;
-    box-shadow: 0 1px 2px rgba(31, 26, 77, 0.04), 0 8px 20px rgba(31, 26, 77, 0.05);
+    border: 1px solid #d5deea;
+    border-radius: 10px;
+}
+
+.sheet {
+    padding: 16px 18px 14px;
+}
+
+h1 {
+    margin: 0 0 14px;
+    color: #8a5a12;
+    font-size: 16px;
+    font-weight: 700;
 }
 
 .form-error {
-    margin: 0 0 12px;
-    color: #b4501a;
+    margin: 0 0 10px;
+    color: #9a3b2f;
     font-size: 13px;
 }
 
-.fields {
-    display: flex;
-    flex-direction: column;
+.row {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 280px);
+    align-items: center;
     gap: 12px;
+    margin-bottom: 10px;
 }
 
-.fields label {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    min-width: 0;
-}
-
-.fields span {
-    color: #1b1838;
+.row > span {
+    color: #243044;
     font-size: 13px;
-    font-weight: 600;
+}
+
+.lov {
+    display: flex;
+}
+
+.lov input,
+.text,
+.find {
+    height: 30px;
+    padding: 0 8px;
+    border: 1px solid #c5d0e0;
+    background: #fff;
+    color: #1a2740;
+    font: inherit;
+    font-size: 13px;
+}
+
+.lov input {
+    flex: 1;
+    border-right: 0;
+    border-radius: 4px 0 0 4px;
+    cursor: pointer;
+}
+
+.lov button {
+    width: 28px;
+    border: 1px solid #c5d0e0;
+    border-radius: 0 4px 4px 0;
+    background: #f4f7fb;
+    color: #3d4d66;
+    cursor: pointer;
+}
+
+.text {
+    width: 100%;
+    border-radius: 4px;
 }
 
 .actions {
     display: flex;
-    gap: 10px;
-    margin-top: 16px;
+    gap: 28px;
+    margin-top: 6px;
 }
 
-.search {
-    background: #e87027 !important;
-    color: #1b1638 !important;
-    min-width: 92px;
-    height: 36px;
-    font-weight: 700;
-    border-radius: 8px;
+.search,
+.exit,
+.picker footer button {
+    height: 28px;
+    min-width: 76px;
+    padding: 0 12px;
+    border: 1px solid #c5d0e0;
+    border-radius: 4px;
+    background: #f7f9fc;
+    color: #1a2740;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
 }
 
-.exit {
-    border-color: #e2dfee !important;
-    color: #1b1838 !important;
-    min-width: 92px;
-    height: 36px;
-    font-weight: 600;
-    border-radius: 8px;
+.search:hover,
+.exit:hover,
+.picker footer button:hover {
+    border-color: #1f4b99;
+    color: #1f4b99;
+}
+
+.picker {
+    padding: 14px 14px 12px;
+}
+
+.picker header,
+.picker footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.picker h2 {
+    margin: 0;
+    font-size: 15px;
+}
+
+.picker header button {
+    border: 0;
+    background: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.find {
+    width: 100%;
+    margin: 12px 0;
+    border-radius: 4px;
+}
+
+.table-wrap {
+    max-height: 320px;
+    overflow: auto;
+}
+
+.picker tbody tr.on td {
+    background: #e7f0fb;
+}
+
+.picker footer {
+    justify-content: flex-start;
+    margin-top: 12px;
 }
 
 .results {

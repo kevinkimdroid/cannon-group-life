@@ -9,6 +9,7 @@ const authStore = useAuthStore();
 
 interface agentType {
     agents: agent[];
+    agentsLoading: boolean;
     selectedAgent: agent[];
     agentAgentStats: quoteStats[];
 }
@@ -20,6 +21,7 @@ export const useLoginStore = defineStore({
 
     state: (): agentType => ({
         agents: [],
+        agentsLoading: false,
         selectedAgent: [],
         agentAgentStats: [],
     }),
@@ -35,18 +37,26 @@ export const useLoginStore = defineStore({
     actions: {
         // Fetch Agents from action
         async fetchAllAgents() {
+            this.agentsLoading = true;
+            const token = authStore.user?.token;
+            const headers = typeof token === 'string' && token.split('.').length === 3
+                ? { Authorization: `Bearer ${token}` }
+                : {};
             try {
-                const data = await axios.get(`${baseUrl}/findAllAgents`, {
-                    headers: {
-                      Authorization: `Bearer ${authStore.user.token}`,
-                    },
-                });
-
-                this.agents = data.data;
+                let data;
+                try {
+                    data = await axios.get(`${baseUrl}/findAllAgents`, { headers });
+                } catch (error) {
+                    data = await axios.get(`${baseUrl}/findAllAgents`);
+                }
+                const body = data.data;
+                this.agents = Array.isArray(body) ? body : Array.isArray(body?.data) ? body.data : [];
             } catch (error) {
-                // alert(error);
                 console.log(error);
+                this.agents = [];
                 throw error;
+            } finally {
+                this.agentsLoading = false;
             }
         },
         async fetchAgentDetails(agentCode: String) {

@@ -104,7 +104,7 @@ function closeDialogSuccess(){
                         {{ $formatDate(item.productStartDate) }}
                     </template>
                     <template #item.productUmbrellaType="{ item }">
-                        {{ $formatProductType(item.productUmbrellaType) }}
+                        {{ item.productType || $formatProductType(item.productUmbrellaType) }}
                     </template>
                     <template v-slot:item.actions="{ item }">
                         <v-tooltip text="View">

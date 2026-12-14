@@ -6,12 +6,21 @@ import type ForgotPassword from '@/views/authentication/ForgotPassword.vue';
 const baseUrl = `${import.meta.env.VITE_API_URL}/auth`;
 const INACTIVITY_LIMIT = 10 * 60 * 1000; // 15 minutes
 
+function readStoredUser() {
+    try {
+        return JSON.parse(localStorage.getItem('user') || 'null');
+    } catch {
+        localStorage.removeItem('user');
+        return null;
+    }
+}
+
 export const useAuthStore = defineStore({
     id: 'auth',
     state: () => ({
         // initialize state from local storage to enable user to stay logged in
         // @ts-ignore
-        user: JSON.parse(localStorage.getItem('user')),
+        user: readStoredUser(),
         returnUrl: null
     }),
     actions: {
@@ -30,7 +39,10 @@ export const useAuthStore = defineStore({
         },
         async login(userName: string, password: string) {
             const system = 'Agents';
-            
+            // Drop any previous session so its token cannot block this sign-in.
+            this.user = null;
+            localStorage.removeItem('user');
+
             const user = await fetchWrapper.post(`${baseUrl}/AuthenticateSystemUser`, { userName, password, system });
 
             // update pinia state

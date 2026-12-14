@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia';
+import { useTicketStore } from '@/stores/tickets/Ticket';
 // project imports
 import axios from '@/utils/axios';
 import type { policy, policyPremiums } from '@/types/policies/Policy.ts';
@@ -362,7 +363,26 @@ export const usePoliciesStore = defineStore({
                 });
 
                 this.selectedPolicy = response.data.data;
-                return response.data.data;
+                const created = response.data.data;
+                const reference = String(created?.policyNo || created?.policyCode || '');
+                const ticketStore = useTicketStore();
+                if (ticketStore.activeTransactionKey) {
+                    ticketStore.stampReference(reference);
+                } else if (reference) {
+                    ticketStore.openTransactionTickets({
+                        transactionKey: `POL-${reference}`,
+                        client: policyData?.endSchemeName || '',
+                        referenceNo: reference,
+                        customerRefNo: reference,
+                        remarks: 'New policy',
+                        tickets: [
+                            { sysModule: 'Underwriting', ticketName: 'Underwrite Policy', route: '/work-queue' },
+                            { sysModule: 'Endorsement', ticketName: 'Wait for Required Documents', route: '/work-queue' },
+                            { sysModule: 'Medicals', ticketName: 'Process Medicals', route: '/underwriting/policy-medicals' }
+                        ]
+                    });
+                }
+                return created;
             } catch (error) {
                 //alert(error);
                 console.log(error);
@@ -378,6 +398,17 @@ export const usePoliciesStore = defineStore({
                 });
 
                 this.selectedPolicy = response.data.data;
+                useTicketStore().openTransactionTickets({
+                    transactionKey: `END-${policyCode}-${endorsementCode}`,
+                    client: '',
+                    referenceNo: String(policyCode),
+                    customerRefNo: String(policyCode),
+                    remarks: `Endorsement ${endorsementCode}`,
+                    tickets: [
+                        { sysModule: 'Endorsement', ticketName: 'Perform Reinsurance', route: '/work-queue' },
+                        { sysModule: 'Endorsement', ticketName: 'Wait for Required Documents', route: '/work-queue' }
+                    ]
+                });
                 return response.data;
             } catch (error) {
                 console.log(error);

@@ -4,6 +4,7 @@ import axios from '@/utils/axios';
 import type { commission, commInvoice, invoice } from '@/types/commissions/Commission.ts';
 import { fetchWrapper } from '@/utils/helpers/fetch-wrapper';
 import { useAuthStore } from '@/stores/auth';
+import { useTicketStore } from '@/stores/tickets/Ticket';
 
 const authStore = useAuthStore();
 
@@ -154,6 +155,16 @@ export const useCommissionsStore = defineStore({
                     },
                 });
                 this.agentInvoice = response.data.data;
+                useTicketStore().openTransactionTickets({
+                    transactionKey: `COM-${transNo}`,
+                    client: '',
+                    referenceNo: String(transNo),
+                    customerRefNo: String(transNo),
+                    remarks: 'Commission transaction',
+                    tickets: [
+                        { sysModule: 'Commission', ticketName: 'Wait for Commission Payment', route: '/agents/commissions' }
+                    ]
+                });
             } catch (error) {
                 // alert(error);
                 console.log(error);
