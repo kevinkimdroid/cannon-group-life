@@ -473,7 +473,7 @@ function goBack() {
                                                             density="compact"
     class="border rounded-md">
                                                             <template #item.agnComDecisionDate="{ item }">
-                                                                {{ $formatDate(item.agnComDecisionDate) }}
+                                                                {{ $formatDate((item as any).agnComDecisionDate) }}
                                                             </template>
                                                         </v-data-table>
                                                     </v-card-text>
@@ -513,7 +513,7 @@ function goBack() {
                                                             density="compact"
     class="border rounded-md" @click:row="downloadUploadedInvoice">
                                                             <template #item.agnComUploadDate="{ item }">
-                                                                {{ $formatDate(item.agnComUploadDate) }}
+                                                                {{ $formatDate((item as any).agnComUploadDate) }}
                                                             </template>
                                                             <template v-slot:item.actions="{ item }">
                                                                 <v-btn icon flat

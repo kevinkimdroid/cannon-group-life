@@ -22,7 +22,7 @@ const authStore = useAuthStore();
 const clientCode = route.params.clientCode as string;
 
 interface Props {
-  benefitsList: string[]
+  benefitsList: any[]
 }
 
 const props = defineProps<Props>();

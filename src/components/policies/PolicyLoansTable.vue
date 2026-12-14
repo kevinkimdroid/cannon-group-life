@@ -7,7 +7,6 @@ import { useRouter, useRoute } from 'vue-router';
 
 const router = useRouter();
 
-const date = useDate();
 const store = usePoliciesStore();
 
 const policyCode = store.selectedTqPolicies.activePolicyCode as string
@@ -33,7 +32,7 @@ const policyHeaders : any = ref([
 
 const filtrable = ref('') 
 
-function selectedPolicy(event, row) {
+function selectedPolicy(event: any, row: any) {
     console.log("Clicked item: ", row.item.policyNumber);
 
     router.push({ name: 'ViewPolicy', params: { policyCode: row.item.policyNumber } });

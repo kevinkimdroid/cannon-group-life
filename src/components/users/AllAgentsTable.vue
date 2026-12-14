@@ -16,7 +16,7 @@ onMounted(() => {
 const getUsers = computed(() => store.users);
 const getRoles = computed(() => store.roles);
 
-const userHeaders = ref([
+const userHeaders = ref<any[]>([
     { title: "#", align: 'start', sortable: false, key: 'userId' },
     { title: 'Full Name', align: 'start', key: 'userFullName' },
     { title: 'Email Address', align: 'start', key: 'userEmail' },

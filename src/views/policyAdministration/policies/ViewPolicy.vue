@@ -20,8 +20,8 @@ onMounted(() => {
     policiesStore.fetchUmbPensionPolicyDetails(policyCode, policyMemCode);
 });
 
-const product = computed(() => productStore.selectedProduct);
-const policy = computed(() => policiesStore.selectedPolicy);
+const product = computed<any>(() => productStore.selectedProduct);
+const policy = computed<any>(() => policiesStore.selectedPolicy);
 
 const productName = computed(() =>
     product.value?.productDesc ?? 'Loading...'

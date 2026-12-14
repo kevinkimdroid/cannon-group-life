@@ -35,7 +35,7 @@ let policy = computed(() => {
     return policyStore.selectedTqPolicies;
 });
 
-const requestType = ref('')
+const requestType = ref<any>('');
 const requestDesc = ref('')
 
 function closeDialog() {

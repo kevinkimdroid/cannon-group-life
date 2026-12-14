@@ -18,7 +18,7 @@ interface policyType {
     policies: policy[];
     clientPolicies: TqPolicy[];
     agentPolicies: TqPolicy[];
-    selectedTqPolicies: TqPolicy[];
+    selectedTqPolicies: TqPolicy;
     selectedPolicy: policy[];
     policyMaturities: TqPolicyMaturity[],
     policyLoans: TqPolicyLoan[],
@@ -46,7 +46,7 @@ export const usePoliciesStore = defineStore({
         agentPolicies: [],
         policyMaturities: [],
         policyLoans: [],
-        selectedTqPolicies: [],
+        selectedTqPolicies: {} as TqPolicy,
         selectedPolicy: [],
         policyCovers: [],
         clientPremiumStatement: [],

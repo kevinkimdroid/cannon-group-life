@@ -92,7 +92,7 @@ function closeDialogSuccess(){
                         </div>
                     </template>
                     <template #item.agentDOB="{ item }">
-                        {{ $formatDate(item.agentDOB) }}
+                        {{ $formatDate((item as any).agentDOB) }}
                     </template>
                     <template v-slot:item.actions="{ item }">
                         <v-btn icon flat

@@ -153,7 +153,7 @@ const Chart4 = computed(() => {
     }
 });
 
-function captureQuote(item) {
+function captureQuote(item: any) {
     if(item == "") {
         alert("Select a product before you can proceed!");
     }

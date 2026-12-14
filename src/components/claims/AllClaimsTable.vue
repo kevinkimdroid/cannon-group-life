@@ -24,7 +24,7 @@ const props = defineProps<{
 }>();
 
 /* Table Headers */
-const policyHeaders = computed(() => [
+const policyHeaders = computed<any[]>(() => [
     { title: "", align: 'start', sortable: false, key: 'productIDImage' },
     { title: 'Claim No.', align: 'start', key: 'claimNumber' },
     { title: 'Policy No.', align: 'start', key: 'claimPolicy' },

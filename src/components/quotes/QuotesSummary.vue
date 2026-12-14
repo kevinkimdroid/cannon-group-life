@@ -56,7 +56,7 @@ onMounted(() => {
     storeQuote.fetchQuotePayments(quoteCode);
 });
 
-let quotation = computed(() => {
+let quotation = computed<any>(() => {
     return storeQuote.quoteSummary;
 });
 

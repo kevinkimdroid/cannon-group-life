@@ -31,7 +31,7 @@ const policyHeaders : any = ref([
 
 const filtrable = ref('') 
 
-function selectedPolicy(event, row) {
+function selectedPolicy(event: any, row: any) {
     console.log("Clicked item: ", row.item.policyNumber);
 
     router.push({ name: 'ViewPolicy', params: { policyCode: row.item.policyNumber } });

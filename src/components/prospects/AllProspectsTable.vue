@@ -30,7 +30,7 @@ const clientHeaders : any = ref([
 
 const filtrable = ref('') 
 
-function selectedClient(event, row) {
+function selectedClient(event: any, row: any) {
   console.log("Clicked item: ", row.item.clientCode);
 
   router.push({ name: 'ViewProspect', params: { clientCode: row.item.clientCode } });
@@ -72,7 +72,7 @@ function selectedClient(event, row) {
                         {{ $formatDate(item.clientDateOfBirth) }}
                     </template>
                     <template v-slot:item.actions="{ item }">
-                        <v-btn icon flat @click="editItem(item)" v-bind="props"
+                        <v-btn icon flat
                             ><EyeIcon stroke-width="1.5" size="20" class="text-primary"
                         /></v-btn>
                     </template>

@@ -21,13 +21,6 @@ onMounted(() => {
     if (typeof route.query.email === 'string') email.value = route.query.email;
 });
 
-watch(getProducts, (list) => {
-    const code = route.query.productCode;
-    if (typeof code !== 'string' || selectedProduct.value) return;
-    const match = list.find((item) => item.productCode === code);
-    if (match) selectedProduct.value = match;
-});
- 
 let getProducts = computed(() => {
     return store.products;
 });
@@ -48,6 +41,14 @@ const selectedProduct = ref<any | null>(null);
 const surname = ref('');
 const otherNames = ref('');
 const email = ref('');
+
+watch(getProducts, (list) => {
+    const code = route.query.productCode;
+    if (typeof code !== 'string' || selectedProduct.value) return;
+    const match = list.find((item) => item.productCode === code);
+    if (match) selectedProduct.value = match;
+}, { immediate: true });
+
 const dateOfBirth = ref('');
 const premium = ref('');
 const sumAssured = ref(0);

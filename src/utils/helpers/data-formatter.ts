@@ -18,15 +18,17 @@ export default {
     };      
 
     app.config.globalProperties.$formatCurrency = (
-      amount: number | null,
+      amount: number | string | null | undefined,
       currency: string = "KES",
       locale: string = "en-KE"
     ): string => {
-      if (amount == null) return "";
+      if (amount == null || amount === "") return "";
+      const value = typeof amount === "number" ? amount : Number(amount);
+      if (Number.isNaN(value)) return String(amount);
       return new Intl.NumberFormat(locale, {
         style: "currency",
         currency,
-      }).format(amount);
+      }).format(value);
     };
 
     app.config.globalProperties.$formatFrequency = (code: string): string => {

@@ -369,14 +369,14 @@ function goBack() {
                                     <v-window-item value="three">
                                         <v-row>
                                             <v-col cols="12" lg="12" md="12">
-                                                <ClaimPayablesTable :claimCode="claimCode"></ClaimPayablesTable>
+                                                <ClaimPayablesTable :claimCode="claim?.claimCode"></ClaimPayablesTable>
                                             </v-col>
                                         </v-row>
                                     </v-window-item>
                                     <v-window-item value="four">
                                         <v-row>
                                             <v-col cols="12" lg="12" md="12">
-                                                <PolicyBeneficiariesTable :polMemCode="polMemCode"></PolicyBeneficiariesTable>
+                                                <PolicyBeneficiariesTable :polMemCode="policyMemCode"></PolicyBeneficiariesTable>
                                             </v-col>
                                         </v-row>
                                     </v-window-item>

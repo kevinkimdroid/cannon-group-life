@@ -167,7 +167,7 @@ const yearRule = (value: number | null) => {
 }; 
 
 // Computed headers for dynamic tables
-const getContributionsHeaders = computed(() => {
+const getContributionsHeaders = computed<any[]>(() => {
     if (!memberContributions.value || memberContributions.value.length === 0) return [{ title: 'Year', key: 'year', align: 'start' }];
     
     const firstItem = memberContributions.value[0];
@@ -182,7 +182,7 @@ const getContributionsHeaders = computed(() => {
     }));
 });
 
-const getBalancesHeaders = computed(() => {
+const getBalancesHeaders = computed<any[]>(() => {
     if (!memberBalances.value || memberBalances.value.length === 0) return [{ title: 'Year', key: 'year', align: 'start' }];
     
     const firstItem = memberBalances.value[0];

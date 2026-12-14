@@ -16,7 +16,7 @@ onMounted(() => {
     storeQuote.fetchQuotesDetails(selectedQuote.value);
 });
 
-let quotation = computed(() => {
+let quotation = computed<any>(() => {
     return storeQuote.selectedQuotes;
 });
 

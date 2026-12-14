@@ -9,7 +9,7 @@ const route = useRoute();
 const store = usePoliciesStore();
 
 const props = defineProps<{
-    polMemCode: any,
+    polMemCode?: any,
 }>();
 
 const policyMemCode = props.polMemCode || route.params.policyMemCode as string;
@@ -50,10 +50,10 @@ const filtrable = ref('');
                     density="compact"
     class="border rounded-md">
                         <template #item.polMemBenDateOfBirth="{ item }">
-                            {{ $formatDate(item.polMemBenDateOfBirth) }}
+                            {{ $formatDate((item as any).polMemBenDateOfBirth) }}
                         </template>
                         <template #item.polMemBenPerc="{ item }">
-                            {{ item.polMemBenPerc+'%' }}
+                            {{ (item as any).polMemBenPerc+'%' }}
                         </template>
                 </v-data-table>
         </v-col>

@@ -13,7 +13,10 @@ const getSelectedPolicy: any = computed(() => {
     return clientsStore.selectedClient;
 });
 
-const clientName = clientsStore.selectedClient?.clientName as string
+const selectedClientRecord: any = Array.isArray(clientsStore.selectedClient)
+    ? clientsStore.selectedClient[0]
+    : clientsStore.selectedClient;
+const clientName = selectedClientRecord?.clientName as string
 
 const page = ref({ title: "Clients" });
 const breadcrumbs = ref([

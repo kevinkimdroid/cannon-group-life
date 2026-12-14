@@ -17,7 +17,7 @@ onMounted(() => {
     claimsStore.fetchClaimDetails(claimCode);
 });
 
-const claim = computed(() => claimsStore.claimDetails);
+const claim = computed<any>(() => claimsStore.claimDetails);
 
 const claimNumber = computed(() =>
     claim.value?.claimNumber ?? 'Loading...'

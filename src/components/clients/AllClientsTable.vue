@@ -108,7 +108,7 @@ function closeDialogSuccess(){
                         </div>
                     </template>
                     <template #item.clientDOB="{ item }">
-                        {{ $formatDate(item.clientDOB) }}
+                        {{ $formatDate((item as any).clientDOB) }}
                     </template>
                     <template v-slot:item.actions="{ item }">
                         <v-btn icon flat

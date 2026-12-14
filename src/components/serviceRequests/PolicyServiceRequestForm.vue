@@ -31,7 +31,7 @@ let policy = computed(() => {
     return policyStore.selectedTqPolicies;
 });
 
-const requestType = ref('');
+const requestType = ref<any>('');
 const requestDesc = ref('');
 const userId = authStore.user?.user.userId as string;
 

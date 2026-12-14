@@ -35,7 +35,7 @@ const telephone = ref('');
 const payrollNumber = ref('');
 const bankBranch = ref(0);
 const bankAccountNumber = ref('');
-const checkOffInstitution = ref(null);
+const checkOffInstitution = ref<any>(null);
 const selectedCheckOffInstitution = computed(() => checkOffInstitution.value?.checkOffInstName || '');
 
 const checkOffInstitutionMenu = ref(false);

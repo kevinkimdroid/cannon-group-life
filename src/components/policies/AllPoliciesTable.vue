@@ -41,7 +41,7 @@ const showSchemeColumn = computed(() => {
 });
 
 /*Header Data*/
-const policyHeaders = computed(() => {
+const policyHeaders = computed<any[]>(() => {
   const headers = [
     { title: "", align: 'start', sortable: false, key: 'productIDImage' },
     { title: 'Policy No.', align: 'start', key: 'policyNumber' },

@@ -3,6 +3,7 @@ import { computed, ref } from "vue";
 import {XIcon } from "vue-tabler-icons"
 import FileValidation from '@/components/forms/form-elements/fileinput/FileInputValidation.vue';
 import { useOrganizationsStore } from '@/stores/organizations/Organization';
+import { countryOptions, type CountryOption } from '@/constants/countries';
 
 const store = useOrganizationsStore();
 const notifications = ref(false);
@@ -35,6 +36,9 @@ const orgTaxExemptNo = ref('')
 const orgStatus = ref('Active')
 const orgActivationDate = ref('')
 const orgDeactivationDate = ref('')
+
+const location = countryOptions;
+const select = ref<CountryOption | null>(location[0]);
 
 
 function closeDialog() {

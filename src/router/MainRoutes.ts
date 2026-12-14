@@ -4,9 +4,11 @@ import { moduleRoutes, hasModule } from '@/modules';
 
 const underwritingPages = import.meta.glob('../views/underwriting/*.vue');
 
+const fallbackUnderwritingPage = () => import('../views/underwriting/Module.vue');
+
 function underwritingPage(name: string) {
     const match = Object.entries(underwritingPages).find(([file]) => file.endsWith(`/${name}.vue`));
-    return match?.[1];
+    return match?.[1] ?? fallbackUnderwritingPage;
 }
 
 const MainRoutes = {

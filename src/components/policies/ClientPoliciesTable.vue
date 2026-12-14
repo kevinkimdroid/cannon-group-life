@@ -60,7 +60,7 @@ function selectedPolicy(event: any, row: any) {
                         {{ $formatStatus(item.activePolicyStatus) }}
                     </template>
                     <template v-slot:item.actions="{ item }">
-                        <v-btn icon flat @click="editItem(item)" v-bind="props"
+                        <v-btn icon flat
                             ><EyeIcon stroke-width="1.5" size="20" class="text-primary"
                         /></v-btn>
                     </template>

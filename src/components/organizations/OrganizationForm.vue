@@ -2,23 +2,11 @@
 import { computed, ref, watch } from "vue";
 import {XIcon } from "vue-tabler-icons"
 import { useOrganizationsStore } from '@/stores/organizations/Organization';
+import { countryOptions, type CountryOption } from '@/constants/countries';
 
 const store = useOrganizationsStore();
 const emit = defineEmits(['close-dialog', 'close-dialog-success']);
-const location = [
-    { state: 'Kenya', abbr: 'KE' },
-    { state: 'Uganda', abbr: 'UG' },
-    { state: 'Tanzania', abbr: 'TZ' },
-    { state: 'Rwanda', abbr: 'RW' },
-    { state: 'Burundi', abbr: 'BI' },
-    { state: 'Ethiopia', abbr: 'ET' },
-    { state: 'South Sudan', abbr: 'SS' },
-    { state: 'Somalia', abbr: 'SO' },
-    { state: 'Nigeria', abbr: 'NG' },
-    { state: 'South Africa', abbr: 'ZA' },
-    { state: 'United States', abbr: 'US' },
-    { state: 'United Kingdom', abbr: 'GB' },
-];
+const location = countryOptions;
 
 const props = defineProps<{
     post?: any
@@ -32,7 +20,7 @@ const formTitle = computed(() =>
 
 const orgCode = ref('');
 const orgName = ref('');
-const orgCountry = ref('');
+const orgCountry = ref<CountryOption | null>(null);
 const orgPinNo = ref('');
 const orgCompanyNo = ref('');
 const orgPhyAddr = ref('');

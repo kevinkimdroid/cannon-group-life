@@ -51,14 +51,14 @@ const clientHeaders : any = ref([
 ])
 
 const filtrable = ref('');
-const selectedReq = ref(null);
+const selectedReq = ref<any>(null);
 
 function newRequest(){
     rqdialog.value = false;
     crRqdialog.value = true;
 }
 
-function selectedRequest(event, row) {
+function selectedRequest(event: any, row: any) {
     selectedReq.value = row.item;
     //store.setServiceRequestsType(row.item)
     rqdialog.value = true;
@@ -98,27 +98,27 @@ function deleteServiceRequest() {
             <v-col cols="16">
                 <v-row>
                     <v-col cols="6" class="text-primary"><strong>Request Type:</strong></v-col>
-                    <v-col cols="8">{{ selectedReq.servReqType.servReqType }}</v-col>
+                    <v-col cols="8">{{ selectedReq?.servReqType?.servReqType }}</v-col>
                 </v-row>
                 <v-row>
                     <v-col cols="6" class="text-primary"><strong>Description:</strong></v-col>
-                    <v-col cols="8">{{ selectedReq.servReqDescription }}</v-col>
+                    <v-col cols="8">{{ selectedReq?.servReqDescription }}</v-col>
                 </v-row>
                 <v-row>
                     <v-col cols="6" class="text-primary"><strong>Date:</strong></v-col>
-                    <v-col cols="8">{{ selectedReq.servReqDate }}</v-col>
+                    <v-col cols="8">{{ selectedReq?.servReqDate }}</v-col>
                 </v-row>
                 <v-row>
                     <v-col cols="6" class="text-primary"><strong>Status:</strong></v-col>
-                    <v-col cols="8">{{ selectedReq.servReqStatus }}</v-col>
+                    <v-col cols="8">{{ selectedReq?.servReqStatus }}</v-col>
                 </v-row>
                 <v-row>
                     <v-col cols="6" class="text-primary"><strong>Assigned To:</strong></v-col>
-                    <v-col cols="8">{{ selectedReq.servReqAssignee }}</v-col>
+                    <v-col cols="8">{{ selectedReq?.servReqAssignee }}</v-col>
                 </v-row>
                 <v-row>
                     <v-col cols="6" class="text-primary"><strong>Assignee Comments:</strong></v-col>
-                    <v-col cols="8">{{ selectedReq.servReqAssignComments }}</v-col>
+                    <v-col cols="8">{{ selectedReq?.servReqAssignComments }}</v-col>
                 </v-row>
             </v-col>
             <v-row>
@@ -166,7 +166,7 @@ function deleteServiceRequest() {
                         {{ $formatDate(item.servReqDate) }}
                     </template>
                     <template v-slot:item.actions="{ item }">
-                        <v-btn icon flat v-bind="props"
+                        <v-btn icon flat
                             ><EyeIcon stroke-width="1.5" size="20" class="text-primary"
                         /></v-btn>
                     </template>

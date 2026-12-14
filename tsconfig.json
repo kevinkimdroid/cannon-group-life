@@ -9,7 +9,8 @@
     "paths": {
       "@/*": ["./src/*"]
     },
-    "allowJs": true
+    "allowJs": true,
+    "lib": ["ES2020", "DOM", "DOM.Iterable"]
   },
   "references": [
     {

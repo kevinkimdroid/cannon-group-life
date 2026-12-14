@@ -34,7 +34,7 @@ const commissionHeaders : any = ref([
 
 const filtrable = ref('') 
 
-function selectedCommission(event, row) {
+function selectedCommission(event: any, row: any) {
   console.log("Clicked item: ", row.item.ltrTransNo)
  
   router.push({ name: 'ViewTransaction', params: { ltrTransNo: row.item.ltrTransNo } });
@@ -104,7 +104,7 @@ function closeDialogSuccess(){
                         {{ $formatDate(item.ltrTransDateTo) }}
                     </template>
                     <template v-slot:item.actions="{ item }">
-                        <v-btn icon flat @click="editItem(item)" v-bind="props"
+                        <v-btn icon flat
                             ><EyeIcon stroke-width="1.5" size="20" class="text-primary"
                         /></v-btn>
                     </template>

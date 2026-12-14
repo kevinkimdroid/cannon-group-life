@@ -256,7 +256,7 @@ onMounted(() => {
                                 @click="draftPolicy = item"
                                 @dblclick="confirmPolicy(item)"
                             >
-                                <td>{{ item.policyNo || item.policyCode }}</td>
+                                <td>{{ (item as any).policyNo || item.policyCode }}</td>
                                 <td>{{ policyClient(item) }}</td>
                             </tr>
                         </tbody>

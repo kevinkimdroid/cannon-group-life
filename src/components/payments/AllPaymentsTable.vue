@@ -183,7 +183,7 @@ async function loadAllocations() {
                             :items="searchResults"
                             item-key="rcptCode"
                             class="border rounded-md payments-data-table"
-                            @click:row="(event, { item }) => onReceiptClick(item)"
+                            @click:row="(_event: any, { item }: any) => onReceiptClick(item)"
                         >
                             <template #no-data>
                                 <div class="empty-state">

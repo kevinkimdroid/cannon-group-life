@@ -10,7 +10,7 @@ interface Props {
 
 const policiesStore = usePoliciesStore();
 
-const getQuotesStats = computed(() => {
+const getQuotesStats = computed<any>(() => {
     return policiesStore.agentDashView;
 });
 const chartOptions = computed(() => {

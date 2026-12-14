@@ -163,7 +163,7 @@ function createQuote() {
                 <v-data-table items-per-page="10" :headers="quoteHeaders" :items="sortedQuotes" v-model:search="filtrable"
                     class="border rounded-md quotes-data-table" @click:row="selectedQuote">
                     <template #item.quoteStatus="{ item }">
-                        <v-chip size="small" variant="tonal" color="primary">{{ item.quoteStatus || 'New' }}</v-chip>
+                        <v-chip size="small" variant="tonal" color="primary">{{ (item as any).quoteStatus || 'New' }}</v-chip>
                     </template>
                     <template #item.quoteEffectiveDate="{ item }">
                         {{ $formatDate(item.quoteEffectiveDate) }}

@@ -27,7 +27,7 @@ const selectedQuote = computed(() => storeState.getters.getSelectedData);
 
 const quoteCode = selectedQuote.value || localStorage.getItem('quoteCode') || 0;
 console.log(quoteCode);
-const clientCode = ref(0);
+const clientCode = ref<number | string>(0);
 const clientMemberCode = ref(0);
 const agentStore = useAgentStore();
 
@@ -154,7 +154,7 @@ const phoneRule = (v: string) =>
 
 const dialog = ref(false)
 const dialogDelete = ref(false)
-const headers = ref([
+const headers = ref<any[]>([
     { title: 'Name', align: 'start', key: 'quoBenName', },
     { title: 'Date of Birth', key: 'quoBenDateOfBirth' },
     { title: 'ID No.', key: 'quoBenIdNo' },
@@ -167,7 +167,7 @@ const headers = ref([
     { title: 'Guardian Rel Type', key: 'quoBenGuardianRelType' },
     { title: 'Actions', key: 'actions', sortable: false },
 ]);
-const reviewHeaders = ref([
+const reviewHeaders = ref<any[]>([
     { title: 'Name', align: 'start', key: 'quoBenName', },
     { title: 'Date of Birth', key: 'quoBenDateOfBirth' },
     { title: 'ID No.', key: 'quoBenIdNo' },
@@ -184,7 +184,7 @@ const reviewHeaders = ref([
 const beneficiaries = ref<any[]>([]);
 const editedIndex = ref(-1);
 const editedItem = ref({
-    quoteBenCode: editedIndex.value+1,
+    quoteBenCode: (editedIndex.value + 1) as number | string,
     quoteBenQuote: quotation.value?.quoteCode ?? '',
     quoBenName: '',
     quoBenTel: '',
@@ -198,7 +198,7 @@ const editedItem = ref({
     quoBenGuardianRelType: '',
 })
 const defaultItem = ref({
-    quoteBenCode: '',
+    quoteBenCode: '' as number | string,
     quoteBenQuote: quotation.value?.quoteCode ?? '',
     quoBenName: '',
     quoBenTel: '',
@@ -217,12 +217,12 @@ const formTitle = computed(() => {
 function initialize() {
     beneficiaries.value = quotation.value?.beneficiaries || []
 }
-function editItem(item: never) {
+function editItem(item: any) {
     editedIndex.value = beneficiaries.value.indexOf(item)
     editedItem.value = Object.assign({}, item)
     dialog.value = true
 }
-function deleteItem(item: never) {
+function deleteItem(item: any) {
     editedIndex.value = beneficiaries.value.indexOf(item)
     editedItem.value = Object.assign({}, item)
     dialogDelete.value = true

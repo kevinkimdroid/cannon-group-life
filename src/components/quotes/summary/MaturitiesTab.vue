@@ -22,7 +22,7 @@ const authStore = useAuthStore();
 const clientCode = route.params.clientCode as string;
 
 interface Props {
-  maturitiesList: string[]
+  maturitiesList: any[]
 }
 
 const props = defineProps<Props>();

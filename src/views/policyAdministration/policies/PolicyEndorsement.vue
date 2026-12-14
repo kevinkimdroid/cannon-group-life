@@ -17,7 +17,7 @@ onMounted(() => {
     policiesStore.fetchUmbPensionPolicies(productCode);
 });
 
-const product = computed(() => productStore.selectedProduct);
+const product = computed<any>(() => productStore.selectedProduct);
 const policies = computed(() => policiesStore.policies ?? []);
 
 /* 🔥 FIX: productName must be computed */

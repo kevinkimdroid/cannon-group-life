@@ -30,11 +30,12 @@ let serviceRequestType = computed(() => {
     return store.getServiceRequestTypes;
 });
 
-let client = computed(() => {
-    return clientStore.getSelectedClient;
+let client = computed<any>(() => {
+    const selected: any = clientStore.getSelectedClient;
+    return Array.isArray(selected) ? selected[0] ?? {} : selected ?? {};
 });
 
-const requestType = ref('')
+const requestType = ref<any>('');
 const requestDesc = ref('')
 
 
