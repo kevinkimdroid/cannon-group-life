@@ -62,8 +62,8 @@ function label(key: string) {
 
 <style>
 .gl-sensitive-body {
-    border: 1px dashed #c98a2b;
-    background: #fffaf2;
+    border: 1px dashed #f2cf8c;
+    background: #fff8ea;
     border-radius: 8px;
     padding: 12px;
 }

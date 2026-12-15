@@ -9,6 +9,7 @@ import NavCollapse from './NavCollapse/NavCollapse.vue';
 import { useAuthStore } from '@/stores/auth';
 import wordmark from '@/assets/images/logos/cannon-wordmark-light.png';
 import mark from '@/assets/images/logos/cannon-mark-light.png';
+import { refreshGlCounts } from '@/services/grouplife/counts';
 
 const customizer = useCustomizerStore();
 const authStore = useAuthStore();
@@ -82,6 +83,8 @@ function syncOpened(path: string) {
 }
 
 watch(() => route.path, syncOpened, { immediate: true });
+// Keep the menu's badges (approvals waiting, claims in progress, arrears) current.
+watch(() => route.fullPath, () => refreshGlCounts(), { immediate: true });
 
 // Opening a module from the collapsed rail expands the sidebar so its pages show.
 watch(opened, (next, prev) => {
@@ -139,7 +142,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
             </div>
             <div class="product">
                 <span class="chip">Group Life</span>
-                <span class="suite">Everest Insurance Suite</span>
+                <span class="suite">Administration</span>
             </div>
             <label class="jump">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>

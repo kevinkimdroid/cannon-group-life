@@ -49,7 +49,7 @@ const load = (page: number, size: number) => gl.get(`/schemes/${props.scheme.id}
             <template #item.eventType="{ item }">{{ title(item.eventType) }}</template>
             <template #item.eventDate="{ item }">{{ fmtDate(item.eventDate) }}</template>
             <template #item.notifiedOn="{ item }">{{ fmtDate(item.notifiedOn) }}</template>
-            <template #item.late="{ item }"><v-chip v-if="item.late" color="warning" size="x-small" label>Late</v-chip></template>
+            <template #item.late="{ item }"><span v-if="item.late" class="gl-pill warn">Late</span></template>
             <template #item.status="{ item }"><GlStatus :status="item.status" /></template>
             <template #item.admittedAmount="{ item }"><span class="gl-num">{{ fmtMoney(item.admittedAmount ?? item.admitted) }}</span></template>
             <template #item.netPayable="{ item }"><span class="gl-num">{{ fmtMoney(item.netPayable) }}</span></template>

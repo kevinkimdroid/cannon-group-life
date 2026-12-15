@@ -65,9 +65,9 @@ const tabs = computed(() => {
         :error="error"
     >
         <template #badges>
-            <div v-if="scheme" class="d-flex ga-2 mb-3">
-                <v-chip v-if="scheme.coinsuranceRole && scheme.coinsuranceRole !== 'NONE'" color="purple" size="small" label>Coinsured · {{ title(scheme.coinsuranceRole) }}</v-chip>
-                <v-chip v-if="scheme.memberDataHeld === false" color="orange" size="small" label>Leader keeps member data</v-chip>
+            <div v-if="scheme && ((scheme.coinsuranceRole && scheme.coinsuranceRole !== 'NONE') || scheme.memberDataHeld === false)" class="d-flex flex-wrap ga-2">
+                <span v-if="scheme.coinsuranceRole && scheme.coinsuranceRole !== 'NONE'" class="gl-pill info">Coinsured · {{ title(scheme.coinsuranceRole) }}</span>
+                <span v-if="scheme.memberDataHeld === false" class="gl-pill mute">Leader keeps member data</span>
             </div>
         </template>
         <template v-if="scheme">

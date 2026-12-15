@@ -2,7 +2,7 @@
 import { onMounted, reactive, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { gl, rowsOf } from '@/services/grouplife/api';
-import { fmtDate, opts, today } from '@/services/grouplife/process';
+import { fmtDate, opts, title, today } from '@/services/grouplife/process';
 import { useGlSession } from '@/services/grouplife/session';
 import type { FormSpec } from '@/services/grouplife/forms';
 import GlPage from '@/components/grouplife/GlPage.vue';
@@ -81,7 +81,7 @@ function openNew(policyholderId?: string) {
                 <template #item.commencementDate="{ item }">{{ fmtDate(item.commencementDate) }}</template>
                 <template #item.status="{ item }"><GlStatus :status="item.status" /></template>
                 <template #item.coinsuranceRole="{ item }">
-                    <v-chip v-if="item.coinsuranceRole && item.coinsuranceRole !== 'NONE'" size="x-small" label color="purple">{{ item.coinsuranceRole }}</v-chip>
+                    <span v-if="item.coinsuranceRole && item.coinsuranceRole !== 'NONE'" class="gl-pill info">{{ title(item.coinsuranceRole) }}</span>
                 </template>
             </GlTable>
         </GlSheet>

@@ -164,7 +164,7 @@ const facts = computed(() =>
             </template>
             <dl v-if="account" class="gl-facts">
                 <div v-for="[k, v] in facts" :key="k"><dt>{{ k }}</dt><dd class="gl-num text-left">{{ fmtMoney(v as number, cur) }}</dd></div>
-                <div><dt>Arrears</dt><dd><v-chip :color="account.inArrears || account.arrears ? 'error' : 'success'" size="small" label>{{ account.inArrears || account.arrears ? 'In arrears' : 'Up to date' }}</v-chip></dd></div>
+                <div><dt>Arrears</dt><dd><span class="gl-pill" :class="account.inArrears || account.arrears ? 'warn' : 'ok'">{{ account.inArrears || account.arrears ? 'In arrears' : 'Up to date' }}</span></dd></div>
             </dl>
             <div class="d-flex ga-2 mt-3 flex-wrap">
                 <v-btn v-if="isBilling" size="small" color="primary" prepend-icon="mdi-cash-plus" @click="openReceipt">Record receipt</v-btn>

@@ -1,10 +1,12 @@
 <script setup lang="ts">
+// A status as a coloured pill: green done, amber waiting, red refused, blue in hand, grey otherwise.
+import { computed } from 'vue';
 import { statusColor, title } from '@/services/grouplife/process';
-defineProps<{ status?: string | null; small?: boolean }>();
+
+const props = defineProps<{ status?: string | null; small?: boolean }>();
+const tone = computed(() => ({ success: 'ok', warning: 'warn', error: 'bad', info: 'info' })[statusColor(props.status)] || 'mute');
 </script>
 
 <template>
-    <v-chip v-if="status" :color="statusColor(status)" :size="small ? 'x-small' : 'small'" variant="tonal" label class="font-weight-bold">
-        {{ title(status) }}
-    </v-chip>
+    <span v-if="status" class="gl-pill" :class="tone">{{ title(status) }}</span>
 </template>

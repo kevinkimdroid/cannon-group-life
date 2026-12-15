@@ -223,7 +223,7 @@ const requestActivation = () => gl.post(`${base.value}/activation-requests`);
 
 <style scoped>
 .gl-cat {
-    border: 1px solid #e6ebf2;
+    border: 1px solid #e1e5eb;
     border-radius: 10px;
     padding: 12px;
     margin-bottom: 12px;

@@ -11,7 +11,8 @@ export const groupLifeRoutes = [
     { name: 'GlOverview', path: '/grouplife', component: v('ProcessOverview') },
     // The redirect URI registered with the Group Life identity provider.
     { name: 'GlSignedIn', path: '/grouplife/signed-in', component: v('SignedIn') },
-    { name: 'GlApprovals', path: '/grouplife/approvals', component: v('ApprovalsInbox') },
+    // Approvals live on the home page, as in the design.
+    { name: 'GlApprovals', path: '/grouplife/approvals', redirect: (to: any) => ({ path: '/grouplife', query: to.query }) },
 
     // 1. Product set-up
     { name: 'GlProducts', path: '/grouplife/products', component: v('products/ProductsList') },
@@ -36,6 +37,7 @@ export const groupLifeRoutes = [
     { name: 'GlMedicalCase', path: '/grouplife/medical-cases/:id', component: v('underwriting/MedicalCasePage') },
 
     // 5. Billing
+    { name: 'GlBilling', path: '/grouplife/billing', component: v('billing/BillingList') },
     { name: 'GlBill', path: '/grouplife/bills/:id', component: v('billing/BillPage') },
     { name: 'GlReceipt', path: '/grouplife/receipts/:id', component: v('billing/ReceiptPage') },
     { name: 'GlArrears', path: '/grouplife/arrears', component: v('billing/ArrearsList') },

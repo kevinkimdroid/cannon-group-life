@@ -78,7 +78,7 @@ const load = (page: number, size: number) =>
                 <template #item.eventType="{ item }">{{ title(item.eventType) }}</template>
                 <template #item.eventDate="{ item }">{{ fmtDate(item.eventDate) }}</template>
                 <template #item.registeredOn="{ item }">{{ fmtDate(item.registeredOn || item.notifiedOn) }}</template>
-                <template #item.late="{ item }"><v-chip v-if="item.late" color="warning" size="x-small" label>Late</v-chip></template>
+                <template #item.late="{ item }"><span v-if="item.late" class="gl-pill warn">Late</span></template>
                 <template #item.status="{ item }"><GlStatus :status="item.status" /></template>
                 <template #item.netPayable="{ item }"><span class="gl-num">{{ fmtMoney(item.netPayable) }}</span></template>
             </GlTable>

@@ -15,86 +15,84 @@ const index = computed(() => {
 </script>
 
 <template>
-    <div v-if="def" class="gl-flow" role="list" :aria-label="`Status: ${title(status)}`">
-        <template v-for="(step, i) in def.steps" :key="step.status">
-            <div
-                role="listitem"
-                class="gl-step"
-                :class="{ done: i < index || (i === index && !!sideFrom), now: i === index && !sideFrom }"
-            >
-                <span class="dot">{{ i < index || (i === index && !!sideFrom) ? '✓' : i + 1 }}</span>
-                <span class="lbl">{{ step.label }}</span>
-            </div>
-            <span v-if="i < def.steps.length - 1" class="bar" :class="{ done: i < index }" />
-        </template>
-        <div v-if="sideFrom" class="gl-step off" role="listitem">
+    <ol v-if="def" class="gl-flow" :aria-label="`Status: ${title(status)}`" :style="{ '--n': def.steps.length + (sideFrom ? 1 : 0) }">
+        <li
+            v-for="(step, i) in def.steps"
+            :key="step.status"
+            class="gl-step"
+            :class="{ done: i < index || (i === index && !!sideFrom), now: i === index && !sideFrom }"
+            :aria-current="i === index && !sideFrom ? 'step' : undefined"
+        >
+            <span class="dot">{{ i < index || (i === index && !!sideFrom) ? '✓' : i + 1 }}</span>
+            <span class="lbl">{{ step.label }}</span>
+        </li>
+        <li v-if="sideFrom" class="gl-step off">
             <span class="dot">!</span><span class="lbl">{{ title(status) }}</span>
-        </div>
-    </div>
+        </li>
+    </ol>
 </template>
 
 <style scoped>
+/* The design's step boxes: one white box per step, current one outlined in blue. */
 .gl-flow {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
-    background: #f6f8fc;
-    border: 1px solid #e1e8f2;
-    border-radius: 10px;
-    padding: 10px 14px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: 8px;
 }
 .gl-step {
     display: flex;
+    gap: 10px;
     align-items: center;
-    gap: 6px;
-    color: #8090a6;
-    font-size: 12.5px;
+    padding: 10px;
+    border-radius: 10px;
+    min-height: 48px;
+    background: #fff;
+    border: 1px solid #e1e5eb;
+    font-size: 13px;
     font-weight: 600;
+    color: #1b1f27;
 }
 .dot {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    border: 2px solid #c5d0df;
-    background: #fff;
-    font-size: 11px;
+    font-size: 13px;
+    font-weight: 700;
+    background: #eef0f3;
+    color: #3d4554;
 }
-.done {
-    color: #2e7d4f;
+.lbl {
+    min-width: 0;
 }
 .done .dot {
-    border-color: #2e7d4f;
-    background: #2e7d4f;
-    color: #fff;
+    background: #e6f4ec;
+    color: #11603a;
 }
 .now {
-    color: #1f4b99;
+    border: 1.5px solid #2459d6;
 }
 .now .dot {
-    border-color: #1f4b99;
-    background: #1f4b99;
+    background: #2459d6;
     color: #fff;
-    box-shadow: 0 0 0 4px #1f4b9922;
 }
 .off {
-    color: #b3261e;
-    margin-left: 10px;
+    border-color: #e8a59e;
+    color: #9b241b;
 }
 .off .dot {
-    border-color: #b3261e;
-    background: #b3261e;
-    color: #fff;
+    background: #fdecea;
+    color: #9b241b;
 }
-.bar {
-    width: 28px;
-    height: 2px;
-    background: #c5d0df;
-}
-.bar.done {
-    background: #2e7d4f;
+@media (max-width: 900px) {
+    .gl-flow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 </style>

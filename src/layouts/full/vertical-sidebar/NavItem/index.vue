@@ -19,6 +19,10 @@ const isActive = computed(() => {
 
     // Default behavior for other items
     const basePath = props.item.to.startsWith('/') ? props.item.to : `/${props.item.to}`;
+    // Group Life home is a prefix of every Group Life page, so only match it exactly.
+    if (basePath === '/grouplife') return route.path === '/grouplife';
+    // Claims set-up has its own menu entry under Registers.
+    if (basePath === '/grouplife/claims' && route.path.startsWith('/grouplife/claims/setup')) return false;
     if (basePath === '/quotations') {
         const separateAreas = ['/quotations/enquiry', '/quotations/statuses'];
         if (separateAreas.some((area) => route.path === area || route.path.startsWith(`${area}/`))) {
@@ -54,8 +58,12 @@ const isActive = computed(() => {
         <v-list-item-subtitle v-if="item.subCaption" class="text-caption mt-n1 hide-menu">
             {{ item.subCaption }}
         </v-list-item-subtitle>
+        <!---Live count, e.g. requests waiting-->
+        <template v-slot:append v-if="item.count && item.count()">
+            <span class="nav-count hide-menu">{{ item.count() }}</span>
+        </template>
         <!---If any chip or label-->
-        <template v-slot:append v-if="item.chip">
+        <template v-slot:append v-else-if="item.chip">
             <v-chip
                 :color="item.chipColor"
                 :class="'sidebarchip hide-menu bg-' + item.chipBgColor"

@@ -338,14 +338,14 @@ const viewFields = computed<GlField[]>(() => spec.value?.fields || columns.value
     font-size: 12.5px;
 }
 .mod-flow .step {
-    background: #eef2f8;
-    color: #1c2b4a;
+    background: #eef0f3;
+    color: #1b1f27;
     border-radius: 999px;
     padding: 2px 10px;
     font-weight: 600;
 }
 .mod-flow .arrow {
-    color: #8a96a8;
+    color: #8a93a3;
 }
 .mod-stats {
     display: grid;
@@ -353,7 +353,7 @@ const viewFields = computed<GlField[]>(() => spec.value?.fields || columns.value
     gap: 10px;
 }
 .mod-stats > div {
-    border: 1px solid #d5deea;
+    border: 1px solid #e1e5eb;
     border-radius: 12px;
     background: #fff;
     padding: 12px 14px;
@@ -361,11 +361,11 @@ const viewFields = computed<GlField[]>(() => spec.value?.fields || columns.value
     flex-direction: column;
 }
 .mod-stats strong {
-    color: #1c2b4a;
+    color: #1b1f27;
     font-size: 18px;
 }
 .mod-stats span {
-    color: #5b6b82;
+    color: #4f5868;
     font-size: 12.5px;
 }
 .mod-table :deep(tbody tr) {

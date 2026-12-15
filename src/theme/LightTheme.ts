@@ -1,37 +1,38 @@
 import type { ThemeTypes } from '@/types/themeTypes/ThemeType';
 
+// Group Life Administration design: navy menu, blue accent, light grey canvas.
 const BLUE_THEME: ThemeTypes = {
     name: 'BLUE_THEME',
     dark: false,
     variables: {
-        'border-color': '#e5eaef',
+        'border-color': '#E1E5EB',
         'border-opacity': 1,
     },
     colors: {
-        primary: '#352E74',
-        secondary: '#E87027',
-        info: '#5C6BC0',
-        success: '#13DEB9',
-        accent: '#FC0000',
-        warning: '#FFAE1F',
-        error: '#E10613',
-        lightprimary: '#F1EFF8',
-        lightsecondary: '#FFF1E6',
-        lightsuccess: '#E6FFFA',
-        lighterror: '#FDE8E8',
-        lightwarning: '#FEF5E5',
-        lightinfo: '#EEEEF8',
-        textPrimary: '#2A2448',
-        textSecondary: '#5C5678',
-        borderColor: '#E6E3F0',
-        inputBorder: '#DDD8EA',
+        primary: '#2459D6',
+        secondary: '#14213D',
+        info: '#1F4FC0',
+        success: '#11603A',
+        accent: '#F0B429',
+        warning: '#8A5300',
+        error: '#A12B21',
+        lightprimary: '#EAF0FD',
+        lightsecondary: '#EEF0F3',
+        lightsuccess: '#E6F4EC',
+        lighterror: '#FDECEA',
+        lightwarning: '#FFF3DC',
+        lightinfo: '#EAF0FD',
+        textPrimary: '#1B1F27',
+        textSecondary: '#4F5868',
+        borderColor: '#E1E5EB',
+        inputBorder: '#C9D0DB',
         containerBg: '#ffffff',
-        background: '#F6F5FA',
-        hoverColor: '#F3F1F8',
+        background: '#F4F6F9',
+        hoverColor: '#EEF3FE',
         surface: '#fff',
         'on-surface-variant': '#fff',
-        grey100: '#F2F6FA',
-        grey200: '#EAEFF4'
+        grey100: '#F7F8FA',
+        grey200: '#EEF0F3'
     }
 };
 

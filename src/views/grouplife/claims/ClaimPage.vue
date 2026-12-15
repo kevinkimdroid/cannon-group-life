@@ -238,7 +238,7 @@ const maxInstalments = computed(() => c.value?.maxInstalments ?? items.value[0]?
                     <thead><tr><th>Benefit</th><th class="text-right">Sum assured</th><th>Decision</th><th class="text-right">Admitted</th><th>Notes</th><th></th></tr></thead>
                     <tbody>
                         <tr v-for="it in items" :key="it.id">
-                            <td>{{ title(it.benefitType) }}<v-chip v-if="it.creditLife" size="x-small" class="ml-1" label>Credit life</v-chip></td>
+                            <td>{{ title(it.benefitType) }}<span v-if="it.creditLife" class="gl-pill mute ml-1">Credit life</span></td>
                             <td class="gl-num">{{ fmtMoney(it.sumAssured) }}</td>
                             <td><GlStatus :status="it.decision || 'PENDING'" small /><span v-if="it.reason" class="text-caption ml-1">{{ title(it.reason) }}</span></td>
                             <td class="gl-num">{{ fmtMoney(it.amount ?? it.admittedAmount) }}</td>

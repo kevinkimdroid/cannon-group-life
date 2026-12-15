@@ -1,0 +1,364 @@
+// Group Life Administration design system.
+// Colours, type and components from the "Group Life Administration: clickable mockups" canvas.
+
+:root {
+    --gl-navy: #14213d;
+    --gl-blue: #2459d6;
+    --gl-blue-ink: #1f4fc0;
+    --gl-blue-deep: #163c93;
+    --gl-blue-tint: #eef3fe;
+    --gl-canvas: #f4f6f9;
+    --gl-ink: #1b1f27;
+    --gl-ink-2: #2e3440;
+    --gl-muted: #4f5868;
+    --gl-faint: #5b6473;
+    --gl-line: #e1e5eb;
+    --gl-line-soft: #eef0f3;
+    --gl-input: #c9d0db;
+    --gl-head: #f7f8fa;
+    --gl-sub: #fafbfc;
+    --gl-amber: #f0b429;
+    --gl-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+    --gl-body: 'Inter', system-ui, sans-serif;
+}
+
+html,
+body,
+.v-application {
+    font-family: var(--gl-body) !important;
+    color: var(--gl-ink);
+}
+
+.v-application .text-h1,
+.v-application .text-h2,
+.v-application .text-h3,
+.v-application .text-h4,
+.v-application .text-h5 {
+    font-family: var(--gl-display) !important;
+}
+
+a {
+    color: var(--gl-blue-ink);
+}
+a:hover {
+    color: var(--gl-blue-deep);
+}
+
+// Canvas: flat light grey, no gradients.
+.v-main {
+    background: var(--gl-canvas) !important;
+}
+
+// Cards
+.v-card {
+    border-radius: 12px !important;
+    border: 1px solid var(--gl-line);
+    background: #fff;
+    box-shadow: none !important;
+}
+.v-card .v-card-title {
+    font-family: var(--gl-display);
+    font-weight: 700;
+    color: var(--gl-ink);
+}
+.v-card .v-card-text {
+    color: var(--gl-ink-2);
+}
+
+// Buttons: 40px, 8px radius, 600 weight, no caps.
+.v-btn {
+    text-transform: none;
+    letter-spacing: 0;
+    border-radius: 8px;
+    font-weight: 600;
+    font-family: var(--gl-body);
+}
+.v-btn--variant-outlined {
+    border-color: var(--gl-input);
+}
+.v-btn--variant-outlined:not([class*='text-']) {
+    color: var(--gl-ink);
+}
+
+// Inputs: 1px grey border, 8px radius, blue focus.
+.v-field {
+    border-radius: 8px;
+    box-shadow: none;
+}
+.v-field--variant-outlined .v-field__outline {
+    --v-field-border-opacity: 1;
+    color: var(--gl-input);
+}
+.v-field--focused .v-field__outline {
+    color: var(--gl-blue);
+}
+.v-field--focused {
+    box-shadow: none;
+}
+
+// Chips and alerts
+.v-chip {
+    border-radius: 999px !important;
+    font-weight: 600;
+}
+.v-alert {
+    border-radius: 10px !important;
+}
+.v-alert--variant-tonal.text-info,
+.v-alert--variant-tonal.bg-info {
+    background: #eaf0fd !important;
+    color: #1b2f66 !important;
+    border: 1px solid #bfd0f6;
+}
+.v-alert--variant-tonal.text-info .v-alert__underlay,
+.v-alert--variant-tonal.text-warning .v-alert__underlay,
+.v-alert--variant-tonal.text-error .v-alert__underlay,
+.v-alert--variant-tonal.text-success .v-alert__underlay {
+    opacity: 0;
+}
+.v-alert--variant-tonal.text-warning {
+    background: #fff3dc !important;
+    color: #6b4100 !important;
+}
+.v-alert--variant-tonal.text-error {
+    background: #fdecea !important;
+    color: #9b241b !important;
+}
+.v-alert--variant-tonal.text-success {
+    background: #e6f4ec !important;
+    color: #11603a !important;
+}
+
+// Tables: grey header strip, thin row rules, no zebra.
+.v-table .v-table__wrapper > table > thead > tr > th {
+    background: var(--gl-head) !important;
+    color: var(--gl-muted) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0;
+    border-bottom: 1px solid var(--gl-line) !important;
+}
+.v-table .v-table__wrapper > table > tbody > tr > td {
+    border-bottom: 1px solid var(--gl-line-soft) !important;
+    color: var(--gl-ink);
+}
+.v-table .v-table__wrapper > table > tbody > tr:last-child > td {
+    border-bottom: none !important;
+}
+.v-table .v-table__wrapper > table > tbody > tr:nth-child(even) {
+    background: transparent;
+}
+.v-table .v-table__wrapper > table > tbody > tr:hover {
+    background: var(--gl-blue-tint);
+}
+.v-data-table {
+    border-radius: 10px;
+    border: 1px solid var(--gl-line);
+    th.v-data-table__th {
+        font-size: 12px;
+        color: var(--gl-muted);
+    }
+    td.v-data-table__td {
+        font-size: 14px;
+        color: var(--gl-ink);
+    }
+    .v-data-table-footer {
+        border-top: 1px solid var(--gl-line-soft);
+        background: #fff;
+        font-size: 13px;
+        color: var(--gl-muted);
+    }
+}
+
+// Tabs: underlined, 3px blue bar on the current one.
+.v-tabs {
+    border-bottom: 1px solid var(--gl-line);
+    .v-tab {
+        text-transform: none;
+        letter-spacing: 0;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--gl-muted);
+    }
+    .v-tab.v-tab--selected {
+        color: var(--gl-ink);
+        font-weight: 600;
+    }
+    .v-tab__slider {
+        height: 3px;
+        color: var(--gl-blue);
+    }
+}
+
+// Status pills (the design's .b classes), usable anywhere.
+.gl-pill {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+    &.ok {
+        background: #e6f4ec;
+        color: #11603a;
+    }
+    &.warn {
+        background: #fff3dc;
+        color: #6b4100;
+    }
+    &.bad {
+        background: #fdecea;
+        color: #9b241b;
+    }
+    &.info {
+        background: #eaf0fd;
+        color: #1f4fc0;
+    }
+    &.mute {
+        background: #eef0f3;
+        color: #3d4554;
+    }
+    &.lg {
+        font-size: 13px;
+        padding: 3px 12px;
+    }
+}
+
+// "Who must approve next" note (the design's .mk box).
+.gl-mk {
+    background: #eaf0fd;
+    border: 1px solid #bfd0f6;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: #1b2f66;
+}
+
+// Stat tiles
+.gl-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+.gl-stat {
+    background: #fff;
+    border: 1px solid var(--gl-line);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: inherit;
+    text-decoration: none;
+    > span:first-child {
+        font-size: 13px;
+        color: var(--gl-muted);
+    }
+    > b {
+        font-family: var(--gl-display);
+        font-size: 30px;
+        font-weight: 700;
+        line-height: 1.1;
+        color: var(--gl-ink);
+    }
+    > small {
+        font-size: 12px;
+        color: var(--gl-muted);
+    }
+    > small.late {
+        color: #8a5300;
+    }
+    &:hover {
+        color: inherit;
+        border-color: #bfd0f6;
+    }
+}
+@media (max-width: 1100px) {
+    .gl-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 600px) {
+    .gl-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+// Group Life pages: tighter type and the design's table/control sizes.
+.gl-page {
+    font-family: var(--gl-body);
+    color: var(--gl-ink);
+
+    .v-btn--size-small {
+        min-height: 32px;
+        font-size: 13px;
+    }
+    .v-btn--size-default {
+        min-height: 40px;
+        font-size: 14px;
+    }
+    .v-data-table td.v-data-table__td {
+        text-wrap: wrap;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        vertical-align: top;
+    }
+    .v-btn-toggle {
+        border: 0;
+        gap: 8px;
+        height: auto !important;
+        .v-btn {
+            border: 1px solid var(--gl-input) !important;
+            border-radius: 999px !important;
+            min-height: 36px;
+            padding: 0 14px;
+            background: #fff;
+            color: var(--gl-ink);
+            font-size: 14px;
+        }
+        .v-btn.v-btn--active {
+            background: var(--gl-navy) !important;
+            border-color: var(--gl-navy) !important;
+            color: #fff !important;
+            .v-btn__overlay {
+                opacity: 0;
+            }
+        }
+    }
+}
+
+// Secondary buttons: white with a grey border (the design's .btn); red border for destructive ones.
+.gl-page,
+.v-overlay__content {
+    .v-btn--variant-tonal {
+        background: #fff;
+        border: 1px solid var(--gl-input);
+        .v-btn__underlay {
+            opacity: 0;
+        }
+        &.text-primary,
+        &.text-info,
+        &.text-success,
+        &.text-secondary,
+        &:not([class*='text-']) {
+            color: var(--gl-ink) !important;
+        }
+        &.text-error {
+            border-color: #c2372c;
+            color: #a12b21 !important;
+        }
+        &.text-warning {
+            border-color: #f2cf8c;
+            color: #6b4100 !important;
+        }
+    }
+    .v-btn--variant-outlined.text-error {
+        border-color: #c2372c;
+        color: #a12b21 !important;
+    }
+    .v-btn--variant-flat.bg-primary:hover {
+        background: var(--gl-blue-deep) !important;
+    }
+}

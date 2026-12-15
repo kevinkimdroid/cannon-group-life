@@ -346,8 +346,8 @@ const benefitName = (benefitId: string) => title(benefitType(benefitId)) || '';
                             <div class="d-flex justify-space-between align-center flex-wrap ga-2">
                                 <div>
                                     <strong class="text-body-1">{{ title(b.benefitType) }}</strong>
-                                    <v-chip size="x-small" class="ml-2" :color="b.role === 'MAIN' ? 'primary' : 'secondary'" label>{{ b.role }}{{ b.riderMode ? ` · ${title(b.riderMode)}` : '' }}</v-chip>
-                                    <v-chip v-if="b.mandatory" size="x-small" class="ml-1" label>Mandatory</v-chip>
+                                    <span class="gl-pill ml-2" :class="b.role === 'MAIN' ? 'info' : 'mute'">{{ title(b.role) }}{{ b.riderMode ? ` · ${title(b.riderMode)}` : '' }}</span>
+                                    <span v-if="b.mandatory" class="gl-pill mute ml-1">Mandatory</span>
                                     <div class="gl-notice">
                                         Bases: {{ (b.allowedSaBases || []).map(title).join(', ') }} · Entry {{ b.minEntryAge }}–{{ b.maxEntryAge }} · Cover to {{ b.maxCoverAge }}
                                         <template v-if="b.maxSumAssured"> · Max SA {{ b.maxSumAssured.toLocaleString() }}</template>
@@ -490,7 +490,7 @@ const benefitName = (benefitId: string) => title(benefitType(benefitId)) || '';
 
 <style scoped>
 .gl-benefit {
-    border: 1px solid #e6ebf2;
+    border: 1px solid #e1e5eb;
     border-radius: 10px;
     padding: 12px;
     margin-bottom: 12px;

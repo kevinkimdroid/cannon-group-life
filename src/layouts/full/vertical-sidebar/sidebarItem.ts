@@ -25,8 +25,12 @@ import {
     AlertTriangleIcon,
     ShareIcon,
     RouteIcon,
-    UserSearchIcon
+    UserSearchIcon,
+    LayoutDashboardIcon,
+    CoinIcon,
+    ListCheckIcon
 } from 'vue-tabler-icons';
+import { glCounts } from '@/services/grouplife/counts';
 import { underwritingModules } from '@/constants/underwritingModules';
 import { claimsModules } from '@/constants/claimsModules';
 import { accountsModules } from '@/constants/accountsModules';
@@ -48,6 +52,8 @@ export interface menu {
     subCaption?: string;
     sysAreaName?: string;
     sysAreaModule?: string;
+    /** A live number shown as an amber badge, e.g. requests waiting. */
+    count?: () => number | null;
 }
 
 type RoleModuleInput = {
@@ -113,32 +119,38 @@ function underwritingMenuItems(): menu[] {
 }
 
 export const sidebarItem: menu[] = [
-    { header: 'Workspace' },
+    // Group Life Administration, grouped as in the design: my work, the business, set-up.
+    { header: 'My work' },
+    { title: 'Home and approvals', icon: HomeIcon, to: '/grouplife', count: () => glCounts.approvals },
+    { title: 'Claims queue', icon: FileAlertIcon, to: '/grouplife/claims', count: () => glCounts.claims },
+    { header: 'Business' },
+    { title: 'Products', icon: PackageIcon, to: '/grouplife/products' },
+    { title: 'Schemes and members', icon: FilesIcon, to: '/grouplife/schemes' },
+    { title: 'Policyholders', icon: BuildingIcon, to: '/grouplife/policyholders' },
+    { title: 'Find a person', icon: UserSearchIcon, to: '/grouplife/person-lookup' },
+    { title: 'Medical underwriting', icon: StethoscopeIcon, to: '/grouplife/underwriting/overdue' },
+    { title: 'Billing and receipts', icon: CoinIcon, to: '/grouplife/billing' },
+    { title: 'Arrears', icon: AlertTriangleIcon, to: '/grouplife/arrears', count: () => glCounts.arrears },
+    { title: 'Coinsurance', icon: ShareIcon, to: '/grouplife/coinsurers' },
+    { header: 'Set-up' },
+    {
+        title: 'Registers',
+        icon: ListCheckIcon,
+        sysAreaModule: '',
+        sysAreaName: '',
+        children: [
+            { title: 'Dependant types', icon: UsersGroupIcon, to: '/grouplife/dependant-types' },
+            { title: 'Medical requirements and providers', icon: StethoscopeIcon, to: '/grouplife/underwriting/setup' },
+            { title: 'Claim documents and limits', icon: ShieldCheckIcon, to: '/grouplife/claims/setup' }
+        ]
+    },
+    { header: 'Other modules' },
     {
         title: 'Dashboard',
-        icon: HomeIcon,
+        icon: LayoutDashboardIcon,
         to: '/dashboard',
         sysAreaModule: '',
         sysAreaName: ''
-    },
-    {
-        title: 'Group Life',
-        icon: RouteIcon,
-        sysAreaModule: '',
-        sysAreaName: '',
-        // In the order a scheme comes to life (Group Life front-end guide).
-        children: [
-            { title: 'Process overview', icon: RouteIcon, to: '/grouplife' },
-            { title: 'Approvals inbox', icon: InboxIcon, to: '/grouplife/approvals' },
-            { title: 'Products', icon: PackageIcon, to: '/grouplife/products' },
-            { title: 'Policyholders', icon: BuildingIcon, to: '/grouplife/policyholders' },
-            { title: 'Schemes', icon: FilesIcon, to: '/grouplife/schemes' },
-            { title: 'Person lookup', icon: UserSearchIcon, to: '/grouplife/person-lookup' },
-            { title: 'Underwriting set-up', icon: StethoscopeIcon, to: '/grouplife/underwriting/setup' },
-            { title: 'Arrears', icon: AlertTriangleIcon, to: '/grouplife/arrears' },
-            { title: 'Coinsurers', icon: ShareIcon, to: '/grouplife/coinsurers' },
-            { title: 'Claims queue', icon: FileAlertIcon, to: '/grouplife/claims' }
-        ]
     },
     {
         title: 'Quotations',

@@ -216,7 +216,7 @@ function openProvider() {
                             <tr v-for="a in matrix.ages" :key="`${a.from}-${a.to}`">
                                 <th>{{ a.from }}–{{ a.to }}</th>
                                 <td v-for="b in matrix.bands" :key="`${b.over}-${b.upTo}`">
-                                    <v-chip v-for="t in matrix.cell(a, b)" :key="t" size="x-small" class="mr-1" label>{{ t }}</v-chip>
+                                    <span v-for="t in matrix.cell(a, b)" :key="t" class="gl-pill mute mr-1">{{ t }}</span>
                                 </td>
                             </tr>
                         </tbody>
